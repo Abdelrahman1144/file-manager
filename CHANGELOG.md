@@ -2,6 +2,20 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 1.8 (versionCode 9)
+
+- قوائم Android/data وobb أسلس: أسماء التطبيقات وأيقوناتها تُحل مرة وحدة لكل قائمة في الخلفية وتتخزن، ما فيه نداء PackageManager على الواجهة، والصفوف يُعاد تدويرها. تأثير الضبابية RenderEffect انشال (التدرج الشعاعي شبهه وأخف على البطارية).
+- إصلاح المنظف: كل مجموعة تُحسب لوحدها فما تفضي الشاشة لو وحدة فشلت، نص تقدم وقت الفحص، ملخص لما يمكن تنظيفه، حد 300 صف لكل مجموعة، ورسالة واضحة بعدد الملفات المفحوصة وأي خطأ إذا ما لقى شي. الملفات الضخمة تشمل أي شي فوق 1 جيجا.
+- مراجعة الثيم الداكن: حوارات وقوائم وحقول مثبّتة بالثيم، بطاقات أفتح مع حد ظاهر، ولون تحديد مقروء.
+- اللغة: عربي أو إنجليزي أو حسب النظام (من القائمة والإعدادات) بدون إعادة تشغيل، مع تبديل RTL وLTR.
+- توقيع «صنع بواسطة AbdElrahman» في حول التطبيق وتحت ترويسة الدرج وأسفل الرئيسية وشاشة الصلاحية.
+
+- Android/data and obb lists are smoother: app labels and icons resolve once per listing on a background pool and are cached, with no PackageManager call on the UI thread and recycled rows. The RenderEffect background blur was removed (radial gradients look nearly the same and cost less battery).
+- Cleaner fixed: each group is computed on its own so one failure cannot empty the screen, with progress text while scanning, a summary of what can be cleaned, a cap of 300 rows per group, and a clear message with the scan count and any error if nothing is found. Huge files now include anything over 1 GB.
+- Dark theme audit: themed dialogs, popup menus and input fields, lighter translucent cards with a visible border, a readable selection color.
+- Language: Arabic, English or follow system (menu and settings), applied without a restart, with RTL and LTR switching.
+- A Made by AbdElrahman signature in About, under the drawer header, at the bottom of Home and on the permission screen.
+
 ## 1.7 (versionCode 8)
 
 - المجلدات اللي اسمها اسم حزمة تحافظ على شكل المجلد، وأيقونة التطبيق صغيرة في منتصف جسم المجلد (حوالي 45% من عرضه). ينطبق كمان على مجلدات تحمل اسم تطبيق مثبت (واتساب، تيليجرام...) ما عدا المجلدات القياسية مثل Download وMusic.
