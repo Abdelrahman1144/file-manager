@@ -2,6 +2,20 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 1.7 (versionCode 8)
+
+- المجلدات اللي اسمها اسم حزمة تحافظ على شكل المجلد، وأيقونة التطبيق صغيرة في منتصف جسم المجلد (حوالي 45% من عرضه). ينطبق كمان على مجلدات تحمل اسم تطبيق مثبت (واتساب، تيليجرام...) ما عدا المجلدات القياسية مثل Download وMusic.
+- بطاقات الشبكة بارتفاع ثابت فما تتداخل الصفوف ولا تنقص الأسماء. اسم المجلد سطرين كحد أقصى، ومجلد الحزمة يعرض اسم التطبيق وتحته اسم الحزمة بخط أصغر.
+- مسافة إضافية أسفل القائمة فلا ينقطع آخر صف تحت حافة الشاشة.
+- ملفات النقطة مثل .nomedia تأخذ بلاطة ملف عامة مع شارة صغيرة للمخفي.
+- الوصول لـ Android/data عبر Shizuku تأكد من المستخدم إنه يشتغل (436 عنصر) على نسخة 1.5.
+
+- Folders named like an installed package keep the normal folder shape, with the app icon small and centered on the folder body (about 45% of its width). Also applies to folders named like an installed app (WhatsApp, Telegram...), except standard folders such as Download or Music.
+- Grid cards have a fixed height, so rows no longer overlap or clip names. Folder names take at most 2 lines, and package folders show the app label with the package name under it in smaller text.
+- Extra bottom padding so the last row is not cut by the screen edge.
+- Dot files such as .nomedia get a generic file tile with a small hidden badge.
+- Shizuku access to Android/data was confirmed working by the user (436 items listed) on the 1.5 build.
+
 ## 1.6 (versionCode 7)
 
 - الثيم الافتراضي رجع فاتح (المظهر الزجاجي الفاتح من 1.4). الداكن اختياري من القائمة أو الإعدادات.
