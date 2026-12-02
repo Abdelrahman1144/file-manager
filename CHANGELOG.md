@@ -2,6 +2,11 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 3.0 (versionCode 21)
+
+- أيقونة التطبيق على الشاشة الرئيسية بقت تتبع المظهر: أيقونة فاتحة مع المظهر الفاتح، وأيقونة داكنة (بنفسجي غامق) مع المظهر الداكن. مع «حسب النظام» تتبع وضع الهاتف وقت فتح التطبيق. بعض اللانشرات تتأخر ثواني في تحديث الأيقونة.
+- The launcher icon now follows the theme: a light icon for the light theme and a deep-violet dark icon for the dark theme. With "system" it follows the phone's mode when the app opens. Some launchers take a few seconds to refresh the icon.
+
 ## 2.9 (versionCode 20)
 
 - شريط التحديد السفلي صار بطاقة زجاجية عائمة: أيقونة مرسومة فوق تسمية بسطر واحد (نسخ، نقل، حذف، مشاركة، تسمية، معلومات، إخفاء، تبويب، مفضلة، الكل أو لا شيء، إغلاق)، بعرض متساوٍ وتمرير أفقي إذا زادت، مع عداد التحديد، وفي الثيمين وبالاتجاهين. شريط اللصق بنفس الشكل.

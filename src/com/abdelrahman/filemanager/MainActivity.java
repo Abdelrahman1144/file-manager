@@ -210,6 +210,22 @@ public class MainActivity extends Activity {
             TXT = 0xFF1F1B2E; SUB = 0xFF6B6485; ACC = 0xFF4C1D95; PLc = 0xFFEDE9FE; GL = 0xB8FFFFFF; GLS = 0xCCFFFFFF; ICN = 0xFF6D28D9; ACP = 0xFF6D28D9; ACP = 0xFF6D28D9; SELBG = 0xCCC4B5FD; PILLBG = 0xFFFDECEC; PILLTX = 0xFFDC2626;
             DRW = 0xFFF8F7FC; DRR = 0xFFECE9F5; DRT = 0xFF55506B; CRUMB = 0x99FFFFFF; CHIP = 0x99EDE9FE; ROWSEL = 0xFFFDE8E8;
         }
+        syncLauncherIcon();
+    }
+    // Launcher icon follows the effective theme: enable one alias, then disable the other (never both off).
+    void syncLauncherIcon() {
+        try {
+            android.content.pm.PackageManager pm = getPackageManager();
+            android.content.ComponentName on = new android.content.ComponentName(this, "com.abdelrahman.filemanager." + (DARK ? "IconDark" : "IconLight"));
+            android.content.ComponentName off = new android.content.ComponentName(this, "com.abdelrahman.filemanager." + (DARK ? "IconLight" : "IconDark"));
+            boolean onOk = pm.getComponentEnabledSetting(on) == android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                || (!DARK && pm.getComponentEnabledSetting(on) == android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DEFAULT);
+            boolean offOk = pm.getComponentEnabledSetting(off) == android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                || (DARK && pm.getComponentEnabledSetting(off) == android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DEFAULT);
+            if (onOk && offOk) return;
+            pm.setComponentEnabledSetting(on, android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED, android.content.pm.PackageManager.DONT_KILL_APP);
+            pm.setComponentEnabledSetting(off, android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED, android.content.pm.PackageManager.DONT_KILL_APP);
+        } catch (Throwable ignored) {}
     }
     void refreshScreen() {
         if (mode == 0) showHome(); else if (mode == 3) showDuplicatesOrCleanupAgain(); else if (mode == 5) showShizukuGuide(); else if (mode == 6) showSettings(); else showFiles();
