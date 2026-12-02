@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 2.8 (versionCode 19)
+
+- زر + يفتح تبويباً جديداً على الصفحة الرئيسية بدل نسخة من المجلد الحالي. شريط التبويبات يظهر كمان في الرئيسية لما يكون فيه أكثر من تبويب. «تبويب جديد» من تحديد مجلد يبقى يفتح ذلك المجلد.
+
+- The + button opens a new tab on Home instead of copying the current folder. The tab strip also shows on Home once more than one tab is open. New tab from a selected folder still opens that folder.
+
 ## 2.7 (versionCode 18)
 
 - التطبيق دائماً يفتح على الصفحة الرئيسية بتبويب واحد بعد الإغلاق الكامل. التبويبات ما تُحفظ بين التشغيلات، وتبقى شغالة وأنت داخل التطبيق.
