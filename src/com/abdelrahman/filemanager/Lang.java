@@ -25,7 +25,7 @@ final class Lang {
         M.put("جارٍ البحث عن المكرر… قد ياخذ دقائق لو الملفات كبيرة", "Searching for duplicates… may take minutes if files are large");
         M.put("اضغط على ملف لفتحه. اضغط مطولاً لتحديد عدة ملفات.", "Tap a file to open it. Long-press to select several files.");
         M.put("Shizuku شغّال لكن الإذن غير ممنوح لهذا التطبيق", "Shizuku is running but this app has no permission");
-        M.put("مدير الملفات يحتاج صلاحية الوصول لكل الملفات", "File Manager needs permission to access all files");
+        M.put("مدير الملفات يحتاج صلاحية الوصول لكل الملفات", "File Explorer needs permission to access all files");
         M.put("Shizuku غير مثبّت. نزّله من المتجر أو GitHub", "Shizuku is not installed. Get it from the store or GitHub");
         M.put("أُخفي. تقدر تظهره من الأدوات ← قائمة الإخفاء", "Hidden. You can show it again from Tools ← Hide list");
         M.put("بقايا سلة تطبيقات ثانية، غالباً ما تحتاجها.", "Leftovers of other apps' recycle bins, usually not needed.");
@@ -98,7 +98,7 @@ final class Lang {
         M.put("Shizuku: مفعّل ✓", "Shizuku: enabled ✓");
         M.put("تعذر قراءة الملف", "Could not read the file");
         M.put("\nأول الخلايا:\n", "\nFirst cells:\n");
-        M.put("مدير الملفات 1.9", "File Manager 1.9");
+        M.put("مدير الملفات 3.1", "File Explorer 3.1");
         M.put("جارٍ تحديث الفحص", "Refreshing the scan");
         M.put("سلة المحذوفات • ", "Recycle bin • ");
         M.put("تعذر فتح المثبّت", "Could not open the installer");

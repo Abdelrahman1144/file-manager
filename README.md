@@ -2,7 +2,7 @@
 
 ![file-manager](docs/banner.png)
 
-An offline file manager for Android with an Arabic right-to-left interface (English too) and a violet glass look.
+File Explorer: an offline file manager for Android with an Arabic right-to-left interface (English too) and a violet glass look.
 
 مدير ملفات لأندرويد يعمل بدون إنترنت، بواجهة عربية من اليمين لليسار (وإنجليزي أيضاً) وتصميم زجاجي بنفسجي.
 
@@ -32,7 +32,7 @@ An offline file manager for Android with an Arabic right-to-left interface (Engl
 
 ## 🎨 Design / التصميم
 
-<p align="center"><img src="docs/icon.png" width="128" alt="File Manager icon / أيقونة مدير الملفات"/></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="File Explorer icon / أيقونة مدير الملفات"/></p>
 
 | | English | العربية |
 |---|---|---|
@@ -85,6 +85,7 @@ Every build is on the [Releases page](https://github.com/Abdelrahman1144/file-ma
 | [v2.6](https://github.com/Abdelrahman1144/file-manager/releases/tag/v2.6) | 17 | `3dc627f4df37345c…` |
 | [v2.7](https://github.com/Abdelrahman1144/file-manager/releases/tag/v2.7) | 18 | `6e203754fd40d894…` |
 | [v2.8](https://github.com/Abdelrahman1144/file-manager/releases/tag/v2.8) | 19 | `9505a6220ab8ed6e…` |
+| [v3.1](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.1) | 22 | `cb2de495b8b23fae…` |
 | [v3.0](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.0) | 21 | `8f93f771b6b94cc4…` |
 | [v2.9](https://github.com/Abdelrahman1144/file-manager/releases/tag/v2.9) | 20 | `c3a1a1f697fe1ab1…` |
 

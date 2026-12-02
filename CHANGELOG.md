@@ -2,6 +2,11 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 3.1 (versionCode 22)
+
+- اسم التطبيق على اللانشر يتبع لغة الهاتف: «مدير الملفات» لو الهاتف عربي، و«File Explorer» لو إنجليزي (زي نزّلها)، للأيقونتين الفاتحة والداكنة. الاسم الإنجليزي كمان في شاشة الإعدادات وحول التطبيق.
+- The launcher name follows the phone language: "مدير الملفات" on an Arabic phone and "File Explorer" on an English phone (like Nazzilha), for both the light and the dark icon. The English name is also used in Settings and About.
+
 ## 3.0 (versionCode 21)
 
 - أيقونة التطبيق على الشاشة الرئيسية بقت تتبع المظهر: أيقونة فاتحة مع المظهر الفاتح، وأيقونة داكنة (بنفسجي غامق) مع المظهر الداكن. مع «حسب النظام» تتبع وضع الهاتف وقت فتح التطبيق. بعض اللانشرات تتأخر ثواني في تحديث الأيقونة.
