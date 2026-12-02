@@ -2,6 +2,16 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 3.9 (versionCode 30)
+
+- كارت PKG يعد ويعرض ملفات `.pkg` فقط (ألعاب PS4).
+- The PKG card now counts and lists only `.pkg` files (PS4 games).
+
+## 3.8 (versionCode 29)
+
+- صف ثاني من كروت التصنيفات: المضغوطات، PKG، Excel، Word، النصوص، بأعداد وأيقونات جديدة بنفس الأسلوب.
+- A second row of category cards: Archives, PKG, Excel, Word, Text, with counts and new icons in the same style.
+
 ## 3.7 (versionCode 28)
 
 - فك RAR 5: فك الضغط صار يمر بمكتبة 7-Zip الأصلية، فيدعم RAR بكل نسخه (1 إلى 5) وكمان 7z وtar. (مكتبة صغيرة ARM فقط، حوالي 2 ميجابايت زيادة.) لو المكتبة ما اشتغلت على الجهاز يرجع لمكتبة junrar (RAR حتى 4).

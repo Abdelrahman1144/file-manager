@@ -26,6 +26,7 @@ File Explorer: an offline file manager for Android with an Arabic right-to-left 
 | 📊 | Storage analyzer, duplicate finder (size then hash), recycle bin with auto-empty | محلل مساحة، كاشف مكرر (الحجم ثم البصمة)، سلة محذوفات بتفريغ تلقائي |
 | 🔐 | Optional [Shizuku](https://shizuku.rikka.app/) for Android/data and Android/obb, with previews | دعم [Shizuku](https://shizuku.rikka.app/) اختياري لـ Android/data وobb، مع المعاينات |
 | 🌗 | Light, dark and system themes, Arabic, English or system language | ثيم فاتح وداكن وحسب النظام، لغة عربية أو إنجليزية أو حسب النظام |
+| 🗂️ | Two rows of category cards with counts: Images, Video, Documents, Audio, Apps, Archives, PKG (.pkg), Excel, Word, Text | صفان من كروت التصنيفات بأعداد: صور، فيديو، مستندات، صوتيات، تطبيقات، مضغوطات، PKG، Excel، Word، نصوص |
 | 📦 | Extract ZIP, RAR (including RAR 5), 7z and tar offline: here or to a new folder, with progress and cancel. Tapping an archive offers the built-in extractor first. Zip-slip safe (names with `..`, absolute paths or drive letters are skipped). Password-protected archives are not supported | فك ZIP وRAR (بما فيه RAR 5) و7z وtar بدون إنترنت: هنا أو لمجلد جديد، مع تقدم وإلغاء. الضغط على أرشيف يعرض فك الضغط الداخلي أولاً. محمي من zip-slip. الأرشيف المحمي بكلمة سر غير مدعوم |
 | 🗜️ | Create ZIP from selected files and folders, with progress and cancel (ZIP only: RAR creation is not allowed by its license) | إنشاء ZIP من الملفات والمجلدات المحددة مع تقدم وإلغاء (ZIP فقط: صنع RAR غير مسموح برخصته) |
 | 🚫 | **No INTERNET permission, no network ports, no ads, no analytics** | **بدون صلاحية إنترنت، بدون منافذ شبكة، بدون إعلانات، بدون تحليلات** |
@@ -48,7 +49,9 @@ Original code written from scratch. It contains no code, assets or decompiled ma
 
 ## 📊 Overview / نظرة عامة
 
-![overview](docs/overview.png)
+<p align="center"><img src="docs/home-screen.png" width="360" alt="Home screen / الشاشة الرئيسية"/></p>
+
+The home screen: storage ring and two rows of category cards with live counts. / الشاشة الرئيسية: حلقة التخزين وصفان من كروت التصنيفات بأعداد مباشرة.
 
 ## 📥 Install / التثبيت
 
@@ -96,6 +99,8 @@ Every build is on the [Releases page](https://github.com/Abdelrahman1144/file-ma
 | [v3.5](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.5) | 26 | `1b7eadf647cfc6f2…` |
 | [v3.6](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.6) | 27 | `a75595251f04d4f7…` |
 | [v3.7](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.7) | 28 | `cddc02104187ef8d…` |
+| [v3.8](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.8) | 29 | `309350237e7b063c…` |
+| [v3.9](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.9) | 30 | `78c18eff331464cc…` |
 
 Full notes: [CHANGELOG.md](CHANGELOG.md) · [releases-notes/](releases-notes/)
 
