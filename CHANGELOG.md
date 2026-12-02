@@ -2,6 +2,16 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 2.0 (versionCode 11)
+
+- زر «تحديد الكل / إلغاء التحديد» في الشريط العلوي لكل قوائم التحديد (الاقتراحات، المحلل، المكررات، السلة، قوائم المجموعات) وفي وضع التحديد بقوائم الملفات العادية، مع شريحة «تحديد المجموعة» على عنوان كل مجموعة في الاقتراحات. شريط الأسفل يعرض العدد والحجم الكلي.
+- الملفات بدون امتداد (مستندات واتساب مثلاً، أو أسماء تنتهي بنقطة) تُعرف من محتواها (PDF وJPG وPNG وDOCX وXLSX وPPTX وMP3 وMP4 وغيرها)، فيظهر الاسم بالامتداد الحقيقي والبلاطة والمعاينة المناسبة. العرض فقط، الملف على القرص لا يتغير.
+- رابط GitHub في حول التطبيق واسم التوقيع صارا قابلين للضغط ويفتحان المتصفح.
+
+- Select all / Deselect all in the top bar of every select-style list (suggestions, analyzer, duplicates, trash, group lists) and in selection mode of normal file lists, plus a per-group Select group chip in suggestions. The bottom bar shows the count and total size.
+- Files without an extension (WhatsApp documents, names ending in a dot) are detected by content (PDF, JPG, PNG, DOCX, XLSX, PPTX, MP3, MP4 and more), so the name shows the real extension with the proper tile and preview. Display only, the file on disk is not renamed.
+- The GitHub link in About and the signature name are tappable and open the browser.
+
 ## 1.9 (versionCode 10)
 
 - شاشة إعدادات كاملة بدل نافذة النص: بطاقات زجاجية للمظهر واللغة، الملفات (إظهار المخفي، السحب للرجوع)، التخزين والوصول (حالة Shizuku والدليل)، سلة المحذوفات (تفريغ تلقائي بعد أبداً أو 7 أو 30 أو 90 يوم وفتح السلة)، وحول التطبيق بالإصدار وملاحظة عدم وجود إنترنت والتوقيع.
