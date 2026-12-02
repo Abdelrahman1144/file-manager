@@ -2,6 +2,18 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 1.5 (versionCode 6)
+
+- شاشة دليل Shizuku: 3 خطوات قصيرة بالعربي مع أزرار (فتح Shizuku، فتح خيارات المطوّر، منح الإذن) وسطر حالة. تحل محل الإعداد بضغطة واحدة القديم. لسه بدون صلاحية إنترنت.
+- عناوين أقسام بالتاريخ (اليوم، أمس، هذا الأسبوع، هذا الشهر، ثم أسماء الشهور) في قوائم التصنيفات. التصنيفات تفتح الأحدث أولاً.
+- السحب لليمين للرجوع، مع مفتاح في القائمة (مفعّل افتراضياً).
+- وضع ADB المدمج اتفكر فيه وما اتبنى: يحتاج صلاحية الإنترنت.
+
+- Shizuku guide screen: 3 short Arabic steps with buttons (open Shizuku, open developer options, grant permission) and a status line. Replaces the old one-tap setup. Still no INTERNET permission.
+- Date section headers (today, yesterday, this week, this month, then month names) in category lists. Category lists open newest first.
+- Swipe right to go back, with a toggle in the menu (on by default).
+- A built-in ADB mode was considered and not built, since it needs the INTERNET permission.
+
 ## 1.4 (versionCode 5)
 
 - بطاقات زجاجية لعناصر شبكة المجلدات وصفوف القوائم (زوايا مدورة، حد خفيف، ظل ناعم)، شريط علوي شفاف وشريط بحث زجاجي.
