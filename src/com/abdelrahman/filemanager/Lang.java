@@ -221,6 +221,7 @@ final class Lang {
         M.put("الصفحات: ", "Pages: ");
         M.put("التطبيق: ", "App: ");
         M.put("المضغوطات", "Archives");
+        M.put("نصوص", "Text");
         M.put("مستند PDF", "PDF document");
         M.put(" ملف من ", " files from ");
         M.put("المسار: ", "Path: ");

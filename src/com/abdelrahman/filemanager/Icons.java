@@ -191,6 +191,23 @@ class Icons {
                 cv.drawPath(b, p);
                 cv.drawLine(-0.85f, -0.5f, 0, 0f, p); cv.drawLine(0.85f, -0.5f, 0, 0f, p); cv.drawLine(0, 0f, 0, 0.95f, p);
                 break; }
+            case "excel": {
+                cv.drawRoundRect(new RectF(-0.85f, -0.85f, 0.85f, 0.85f), 0.16f, 0.16f, p);
+                cv.drawLine(-0.85f, -0.3f, 0.85f, -0.3f, p); cv.drawLine(-0.85f, 0.25f, 0.85f, 0.25f, p);
+                cv.drawLine(-0.15f, -0.85f, -0.15f, 0.85f, p); break; }
+            case "word": {
+                Path d = new Path(); d.moveTo(-0.6f, -0.95f); d.lineTo(0.2f, -0.95f); d.lineTo(0.6f, -0.55f); d.lineTo(0.6f, 0.95f); d.lineTo(-0.6f, 0.95f); d.close();
+                cv.drawPath(d, p);
+                Path w = new Path(); w.moveTo(-0.38f, -0.05f); w.lineTo(-0.2f, 0.65f); w.lineTo(0f, 0.15f); w.lineTo(0.2f, 0.65f); w.lineTo(0.38f, -0.05f);
+                cv.drawPath(w, p); break; }
+            case "text": {
+                cv.drawRoundRect(new RectF(-0.8f, -0.85f, 0.8f, 0.85f), 0.16f, 0.16f, p);
+                cv.drawLine(-0.4f, -0.4f, 0.4f, -0.4f, p); cv.drawLine(0f, -0.4f, 0f, 0.6f, p); break; }
+            case "pkg": {
+                cv.drawRoundRect(new RectF(-0.9f, -0.5f, 0.9f, 0.9f), 0.14f, 0.14f, p);
+                cv.drawLine(-0.9f, -0.05f, 0.9f, -0.05f, p);
+                Path l = new Path(); l.moveTo(-0.9f, -0.5f); l.lineTo(-0.55f, -0.95f); l.lineTo(0.55f, -0.95f); l.lineTo(0.9f, -0.5f); cv.drawPath(l, p);
+                cv.drawLine(0f, -0.95f, 0f, -0.05f, p); cv.drawLine(-0.25f, 0.4f, 0.25f, 0.4f, p); break; }
             case "archive": {
                 cv.drawRoundRect(new RectF(-0.8f, -0.9f, 0.8f, 0.9f), 0.15f, 0.15f, p);
                 for (int i = 0; i < 5; i++) cv.drawLine(0, -0.9f + i * 0.3f, 0, -0.75f + i * 0.3f, p);

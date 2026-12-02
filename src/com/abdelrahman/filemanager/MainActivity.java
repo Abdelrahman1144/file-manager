@@ -238,9 +238,9 @@ public class MainActivity extends Activity {
             prefs().edit().putInt("theme", map[i]).apply(); applyTheme(); closeDrawer(); refreshScreen();
         });
     }
-    static final String[] CK = {"images", "videos", "audio", "docs", "apks", "downloads", "archives", "all"};
-    static final String[] CN = {Lang.t("الصور"), Lang.t("الفيديو"), Lang.t("الصوتيات"), Lang.t("المستندات"), Lang.t("التطبيقات"), Lang.t("التنزيلات"), Lang.t("المضغوطات"), Lang.t("كل الملفات")};
-    static final String[] CE = {"🖼️", "🎬", "🎵", "📄", "📦", "⬇️", "🗜️", "🔍"};
+    static final String[] CK = {"images", "videos", "audio", "docs", "apks", "downloads", "archives", "all", "excel", "word", "text", "pkg"};
+    static final String[] CN = {Lang.t("الصور"), Lang.t("الفيديو"), Lang.t("الصوتيات"), Lang.t("المستندات"), Lang.t("التطبيقات"), Lang.t("التنزيلات"), Lang.t("المضغوطات"), Lang.t("كل الملفات"), "Excel", "Word", Lang.t("نصوص"), "PKG"};
+    static final String[] CE = {"🖼️", "🎬", "🎵", "📄", "📦", "⬇️", "🗜️", "🔍", "📊", "📝", "📃", "📦"};
     int ci(String k) { return Arrays.asList(CK).indexOf(k); }
     static final long OLD_DAYS = 90, BIG = 100L * 1024 * 1024;
 
@@ -492,6 +492,10 @@ public class MainActivity extends Activity {
             case "docs": return in(e, "pdf doc docx xls xlsx ppt pptx txt csv odt epub rtf");
             case "apks": return e.equals("apk");
             case "downloads": return it.f.getPath().startsWith(new File(root, "Download").getPath() + "/");
+            case "excel": return in(e, "xlsx xls xlsm xlsb ods");
+            case "word": return in(e, "doc docx docm odt rtf");
+            case "text": return in(e, "txt log md");
+            case "pkg": return in(e, "apk xapk apks apkm aab pkg");
             case "archives": return in(e, "zip rar 7z tar gz tgz bz2 xz");
             case "all": return true;
         }
@@ -795,6 +799,33 @@ public class MainActivity extends Activity {
             cats.addView(c, lp);
         }
         body.addView(cats);
+        body.addView(space(8));
+        String[] k2 = {"archives", "pkg", "excel", "word", "text"};
+        String[] n2 = {Lang.t("المضغوطات"), "PKG", "Excel", "Word", Lang.t("نصوص")};
+        String[] g2 = {"archive", "pkg", "excel", "word", "text"};
+        int[] c2 = {0xFF6D28D9, 0xFF5B21B6, 0xFF7C3AED, 0xFF9333EA, 0xFFA855F7};
+        LinearLayout cats2 = rowL();
+        for (int i = 0; i < 5; i++) {
+            final String key = k2[i];
+            long cn2 = 0; for (Item it : all) if (inCat(it, key)) cn2++;
+            LinearLayout c = col();
+            c.setGravity(Gravity.CENTER_HORIZONTAL);
+            c.setBackground(glassBg(18));
+            c.setPadding(dp(2), dp(12), dp(2), dp(10));
+            c.addView(iconCircle(g2[i], 40, c2[i], Color.WHITE));
+            TextView t = label(n2[i], 12, TXT, true);
+            t.setGravity(Gravity.CENTER); t.setSingleLine(true);
+            t.setPadding(0, dp(6), 0, 0);
+            c.addView(t);
+            TextView n = label(scanning && all.isEmpty() ? "…" : String.valueOf(cn2), 11, SUB, false);
+            n.setGravity(Gravity.CENTER);
+            c.addView(n);
+            c.setOnClickListener(v -> openCategory(key));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+            lp.setMargins(dp(3), 0, dp(3), 0);
+            cats2.addView(c, lp);
+        }
+        body.addView(cats2);
         body.addView(space(12));
 
         // analyzer
