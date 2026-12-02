@@ -85,6 +85,7 @@ Every build is on the [Releases page](https://github.com/Abdelrahman1144/file-ma
 | [v2.6](https://github.com/Abdelrahman1144/file-manager/releases/tag/v2.6) | 17 | `3dc627f4df37345c…` |
 | [v2.7](https://github.com/Abdelrahman1144/file-manager/releases/tag/v2.7) | 18 | `6e203754fd40d894…` |
 | [v2.8](https://github.com/Abdelrahman1144/file-manager/releases/tag/v2.8) | 19 | `9505a6220ab8ed6e…` |
+| [v3.0](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.0) | 21 | `8f93f771b6b94cc4…` |
 | [v2.9](https://github.com/Abdelrahman1144/file-manager/releases/tag/v2.9) | 20 | `c3a1a1f697fe1ab1…` |
 
 Full notes: [CHANGELOG.md](CHANGELOG.md) · [releases-notes/](releases-notes/)
