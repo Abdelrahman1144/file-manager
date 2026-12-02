@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 1.2 (versionCode 3)
+
+- الضغط على عنوان مجموعة في «الملفات الجديدة» يفتح قائمتها كاملة (نفس الفترة ونفس المجلد)، الأحدث أولاً. الضغطة تفتح الملف والضغط المطوّل يحدده.
+
+- Tapping a group header in New files opens that group's full list (same period and folder), newest first. Tap opens a file, long-press selects it.
+
 ## 1.1 (versionCode 2)
 
 - الصفحة الرئيسية اتغيرت: أيقونات مرسومة (بدون إيموجي)، حلقة المساحة، بلاطات التصنيفات، شبكة الأدوات.
