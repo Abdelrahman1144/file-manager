@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 2.6 (versionCode 17)
+
+- تبويبات مثل كروم فوق قائمة الملفات: كل تبويب مجلد، زر +، وإغلاق بـ ✕ أو بضغطة مطوّلة، تمرير أفقي، التبويب النشط بنفسجي، وكل تبويب يحتفظ بمساره ومكان التمرير والتحديد والبحث. خيار «تبويب جديد» لمجلد محدد. حد أقصى 20 تبويباً.
+
+- Chrome-style tabs above the file list: each tab is a folder, with a + button, closing by ✕ or long-press, horizontal scrolling and a violet active tab. Each tab keeps its path, scroll position, selection and search. A New tab action for a selected folder. Maximum 20 tabs.
+
 ## 2.5 (versionCode 16)
 
 - صور APK المصغرة صار عليها شارة «APK» خضراء، فأيقونة التطبيق تظهر بوضوح إنها ملف تثبيت.
