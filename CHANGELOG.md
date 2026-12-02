@@ -2,6 +2,14 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 2.3 (versionCode 14)
+
+- معاينات لملفات مجلدات Shizuku (Android/data وobb): خدمة Shizuku تفتح الملف وتمرر ParcelFileDescriptor عبر Binder، فتظهر الصور (بعينة مصغرة) وإطارات الفيديو مع المدة وغلاف الصوت وأول صفحة PDF، وAPK وDOCX وXLSX وPPTX والنصوص عبر نسخة مؤقتة صغيرة. تخزين مؤقت للصور المصغرة على القرص (حد 40 ميجا). لو فشل تظهر رسالة بالسبب.
+- نوافذ اختيار زجاجية من الأسفل (28dp): شبكة «جديد» بعمودين بأيقونات كبيرة، ونفس الشكل للغة والمظهر وتفريغ السلة والترتيب والقائمة.
+
+- Previews for files in Shizuku-only folders (Android/data, obb): the Shizuku service opens the file and passes a ParcelFileDescriptor over Binder, so images (sampled), video frames with duration, audio cover art and the first PDF page appear, and APK, DOCX, XLSX, PPTX and text files use a small temporary copy. A disk thumbnail cache (40 MB cap). If it fails, a status line shows why.
+- Glass bottom-sheet choosers (28dp): a 2-column New grid with larger icons, and the same look for language, theme, bin auto-empty, sort and the menu.
+
 ## 2.2 (versionCode 13)
 
 - قائمة «جديد» لإنشاء: مجلد، Word (.docx)، Excel (.xlsx)، PowerPoint (.pptx)، ملف نصي، أو أي ملف باسم وامتداد. ملفات Office فارغة وصحيحة مكتوبة يدوياً بصيغة OOXML (فُتحت في LibreOffice بدون أخطاء). لو الاسم موجود يُضاف رقم. تعمل في مجلدات Shizuku المقيدة عبر نسخ ملف مؤقت.
