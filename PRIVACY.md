@@ -1,0 +1,5 @@
+# Privacy / الخصوصية
+
+**English.** File Manager does not collect, send or share any data. The app has **no INTERNET permission** and opens no network ports, so it cannot send anything off your phone. No analytics, no ads, no accounts, no crash reporting. Files are read only on your device (to list them, draw thumbnails and find duplicates). Settings are stored in the app's private storage. Permissions: all-files access (to browse storage), install packages (only to open an APK you tap), and optional Shizuku access to Android/data and Android/obb. Shizuku is a separate app you control, and the file manager talks to it on the device only.
+
+**العربية.** مدير الملفات لا يجمع ولا يرسل ولا يشارك أي بيانات. التطبيق **بدون صلاحية إنترنت** ولا يفتح أي منافذ شبكة، فلا يقدر يرسل شيء خارج هاتفك. بدون تحليلات وبدون إعلانات وبدون حسابات وبدون تقارير أعطال. الملفات تُقرأ على جهازك فقط (للعرض والصور المصغرة وكشف المكرر). الإعدادات تُحفظ في تخزين التطبيق الخاص. الصلاحيات: الوصول لكل الملفات (للتصفح)، تثبيت الحزم (فقط لفتح APK تضغط عليه)، وصول Shizuku الاختياري لـ Android/data وAndroid/obb. Shizuku تطبيق منفصل بيدك، والمدير يكلمه داخل الجهاز فقط.
