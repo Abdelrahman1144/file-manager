@@ -186,7 +186,7 @@ public class MainActivity extends Activity {
         sRow(c4, "clock", "تفريغ السلة تلقائياً", trashDaysName(), this::trashDaysDialog);
         sRow(c4, "trash", "فتح السلة", null, () -> showTrash());
         LinearLayout c5 = sCard(l, "عن التطبيق");
-        sRow(c5, "info", Lang.t("مدير الملفات 3.1"), Lang.t("بدون إنترنت. كل شي يشتغل على جهازك فقط."), null);
+        sRow(c5, "info", Lang.t("مدير الملفات 3.2"), Lang.t("بدون إنترنت. كل شي يشتغل على جهازك فقط."), null);
         c5.addView(sig());
         TextView gh = label("github.com/Abdelrahman1144", 13, ACC, false);
         gh.setPaintFlags(gh.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
@@ -993,7 +993,7 @@ public class MainActivity extends Activity {
     }
 
     void about() {
-        dlg().setTitle(Lang.t("مدير الملفات 3.1"))
+        dlg().setTitle(Lang.t("مدير الملفات 3.2"))
             .setMessage(Lang.t("بدون صلاحية إنترنت وبدون خوادم محلية. كل شي يشتغل على جهازك فقط.\n\nShizuku اختياري للوصول إلى Android/data وAndroid/obb.") + "\n\n" + Lang.t("صنع بواسطة") + "\nAbdElrahman\ngithub.com/Abdelrahman1144")
             .setPositiveButton(Lang.t("تمام"), null).setNeutralButton(Lang.t("المظهر"), (d, w) -> themeDialog())
             .setNegativeButton(Lang.t("اللغة"), (d, w) -> langDialog()).show();

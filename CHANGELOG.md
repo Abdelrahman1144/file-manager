@@ -2,6 +2,11 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 3.2 (versionCode 23)
+
+- أيقونة المظهر الفاتح بقت فاتحة فعلاً: خلفية لافندر/أبيض زجاجية مع مجلد بنفسجي وحافة بنفسجية خفيفة عشان تبان على أي خلفية. الأيقونة الداكنة زي ما هي.
+- The light-theme launcher icon is now actually light: a soft lavender/white glass background with a violet folder and a thin violet edge so it stays visible on any wallpaper. The dark icon is unchanged.
+
 ## 3.1 (versionCode 22)
 
 - اسم التطبيق على اللانشر يتبع لغة الهاتف: «مدير الملفات» لو الهاتف عربي، و«File Explorer» لو إنجليزي (زي نزّلها)، للأيقونتين الفاتحة والداكنة. الاسم الإنجليزي كمان في شاشة الإعدادات وحول التطبيق.

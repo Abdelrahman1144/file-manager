@@ -98,7 +98,7 @@ final class Lang {
         M.put("Shizuku: مفعّل ✓", "Shizuku: enabled ✓");
         M.put("تعذر قراءة الملف", "Could not read the file");
         M.put("\nأول الخلايا:\n", "\nFirst cells:\n");
-        M.put("مدير الملفات 3.1", "File Explorer 3.1");
+        M.put("مدير الملفات 3.2", "File Explorer 3.2");
         M.put("جارٍ تحديث الفحص", "Refreshing the scan");
         M.put("سلة المحذوفات • ", "Recycle bin • ");
         M.put("تعذر فتح المثبّت", "Could not open the installer");
