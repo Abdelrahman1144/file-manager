@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 2.2 (versionCode 13)
+
+- قائمة «جديد» لإنشاء: مجلد، Word (.docx)، Excel (.xlsx)، PowerPoint (.pptx)، ملف نصي، أو أي ملف باسم وامتداد. ملفات Office فارغة وصحيحة مكتوبة يدوياً بصيغة OOXML (فُتحت في LibreOffice بدون أخطاء). لو الاسم موجود يُضاف رقم. تعمل في مجلدات Shizuku المقيدة عبر نسخ ملف مؤقت.
+
+- A New menu to create a folder, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), a text file, or any file with a name and extension. The Office files are valid empty hand-written OOXML (opened by LibreOffice without errors). Existing names get a numeric suffix. Works in restricted Shizuku folders through a temporary file.
+
 ## 2.1 (versionCode 12)
 
 - إصلاح التباين في الثيم الداكن: عناوين المجموعات في «الملفات الجديدة» وأزرار «تثبيت» وشريحة «تحديد المجموعة» والمربع المحدد كانت بنفسجي غامق على كحلي، وصارت بلافندر فاتح (حوالي 9:1). الثيم الفاتح بدون تغيير.
