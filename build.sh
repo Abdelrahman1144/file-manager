@@ -8,7 +8,7 @@ JAVA_HOME=${JAVA_HOME:-$(ls -d $HOME/jdk-17* 2>/dev/null | head -1)}; export PAT
 LIBS=$(ls libs/*.jar | tr '\n' ':')
 rm -rf build && mkdir -p build/classes
 mkdir -p build/gen && $BT/aapt2 compile --dir res -o build/res.zip
-$BT/aapt2 link --auto-add-overlay -o build/base.apk -I $AJ --manifest AndroidManifest.xml --min-sdk-version 24 --target-sdk-version 33 --version-code 24 --version-name 3.3 -A assets -R build/res.zip --java build/gen
+$BT/aapt2 link --auto-add-overlay -o build/base.apk -I $AJ --manifest AndroidManifest.xml --min-sdk-version 24 --target-sdk-version 33 --version-code 25 --version-name 3.4 -A assets -R build/res.zip --java build/gen
 $BT/aidl -o build/gen -I src src/com/abdelrahman/filemanager/IFileService.aidl
 javac --release 8 -encoding UTF-8 -Xlint:-options -cp $AJ:$LIBS -d build/classes $(find src build/gen -name '*.java')
 $BT/d8 --release --min-api 24 --lib $AJ --output build $(find build/classes -name '*.class') $(ls libs/*.jar)

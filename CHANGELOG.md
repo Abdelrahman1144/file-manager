@@ -2,6 +2,17 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 3.4 (versionCode 25)
+
+- لو «للسلة» فشلت ما يحصل حذف نهائي صامت: التطبيق يوقف ويطلب تأكيد ثاني للحذف النهائي.
+- حذف السلة (يدوي وتلقائي) يفحص النتيجة، والتلقائي ما يشيل العنصر من قائمة السلة لو الحذف فشل (يحاول مرة ثانية).
+- فحص Android/data وobb في الواجهة يقارن المسارات الحقيقية (الروابط و`..`).
+- النسخ والنقل وإنشاء المجلد في خدمة Shizuku: نفس قواعد المسار وداخل وحدات التخزين، والكتابة داخل Android/data وobb مسموحة. Android/media غير محمي عن قصد.
+- If "to bin" fails there is no silent permanent delete: the app stops and asks for a second confirmation.
+- Bin purges (manual and automatic) check the result; the automatic one keeps the entry in the bin list when a delete failed, for a retry.
+- The UI Android/data and obb check compares resolved paths (symlinks, `..`).
+- Copy, move and mkdir in the Shizuku service use the same path rules and stay inside the storage volumes; writing inside Android/data and obb is allowed. Android/media is intentionally not protected.
+
 ## 3.3 (versionCode 24)
 
 - حماية الحذف: كل الحذف (في التطبيق وفي خدمة Shizuku) يمر بفحص مسار مشترك يرفض المسارات الفارغة والنسبية و`..` والروابط الرمزية الخارجة والجذور المحمية (جذر التخزين، Android، Android/data، Android/obb) وأي حذف أكبر من 500,000 عنصر أو أعمق من 64 مستوى. الحذف المرفوض ما يحذف شي ويُسجَّل. كل حذف في الواجهة كان وما زال بتأكيد.

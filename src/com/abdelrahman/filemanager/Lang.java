@@ -98,7 +98,11 @@ final class Lang {
         M.put("Shizuku: مفعّل ✓", "Shizuku: enabled ✓");
         M.put("تعذر قراءة الملف", "Could not read the file");
         M.put("\nأول الخلايا:\n", "\nFirst cells:\n");
-        M.put("مدير الملفات 3.3", "File Explorer 3.3");
+        M.put("تعذر النقل للسلة لـ ", "Could not move to the bin: ");
+        M.put("ما اتحذفوا. تحب تحذفهم نهائياً؟ ما تقدر ترجعهم بعدها.", "Nothing was deleted. Delete them permanently? You cannot undo this.");
+        M.put("فشل حذف ", "Failed to delete ");
+        M.put(" عنصر، بقوا في السلة", " items, they stay in the bin");
+        M.put("مدير الملفات 3.4", "File Explorer 3.4");
         M.put("جارٍ تحديث الفحص", "Refreshing the scan");
         M.put("سلة المحذوفات • ", "Recycle bin • ");
         M.put("تعذر فتح المثبّت", "Could not open the installer");

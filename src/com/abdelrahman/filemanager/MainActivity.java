@@ -159,7 +159,7 @@ public class MainActivity extends Activity {
                     int u = k.indexOf('_');
                     if (u <= 0) continue;
                     long ts; try { ts = Long.parseLong(k.substring(0, u)); } catch (Exception e) { continue; }
-                    if (ts < cutoff) { delRec(new File(trashDir(), k)); m.remove(k); ch = true; }
+                    if (ts < cutoff) { File tf = new File(trashDir(), k); if (delRec(tf) || !tf.exists()) { m.remove(k); ch = true; } } // keep the entry for a retry when the delete failed
                 }
                 if (ch) saveTrash(m);
             } catch (Throwable t) { }
@@ -186,7 +186,7 @@ public class MainActivity extends Activity {
         sRow(c4, "clock", "تفريغ السلة تلقائياً", trashDaysName(), this::trashDaysDialog);
         sRow(c4, "trash", "فتح السلة", null, () -> showTrash());
         LinearLayout c5 = sCard(l, "عن التطبيق");
-        sRow(c5, "info", Lang.t("مدير الملفات 3.3"), Lang.t("بدون إنترنت. كل شي يشتغل على جهازك فقط."), null);
+        sRow(c5, "info", Lang.t("مدير الملفات 3.4"), Lang.t("بدون إنترنت. كل شي يشتغل على جهازك فقط."), null);
         c5.addView(sig());
         TextView gh = label("github.com/Abdelrahman1144", 13, ACC, false);
         gh.setPaintFlags(gh.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
@@ -993,7 +993,7 @@ public class MainActivity extends Activity {
     }
 
     void about() {
-        dlg().setTitle(Lang.t("مدير الملفات 3.3"))
+        dlg().setTitle(Lang.t("مدير الملفات 3.4"))
             .setMessage(Lang.t("بدون صلاحية إنترنت وبدون خوادم محلية. كل شي يشتغل على جهازك فقط.\n\nShizuku اختياري للوصول إلى Android/data وAndroid/obb.") + "\n\n" + Lang.t("صنع بواسطة") + "\nAbdElrahman\ngithub.com/Abdelrahman1144")
             .setPositiveButton(Lang.t("تمام"), null).setNeutralButton(Lang.t("المظهر"), (d, w) -> themeDialog())
             .setNegativeButton(Lang.t("اللغة"), (d, w) -> langDialog()).show();
@@ -1223,9 +1223,11 @@ public class MainActivity extends Activity {
         Sh.request();
     }
 
+    String canonOf(File f) { try { return f.getCanonicalPath(); } catch (IOException e) { return f.getAbsolutePath(); } }
     boolean restricted(File f) {
-        String p = f.getPath();
-        String d = new File(root, "Android/data").getPath(), o = new File(root, "Android/obb").getPath();
+        // Compare resolved paths (like PathGuard) so a symlink or ".." cannot dodge the Android/data and obb rules.
+        String p = canonOf(f);
+        String d = canonOf(new File(root, "Android/data")), o = canonOf(new File(root, "Android/obb"));
         return p.equals(d) || p.startsWith(d + "/") || p.equals(o) || p.startsWith(o + "/");
     }
 
@@ -1922,14 +1924,21 @@ public class MainActivity extends Activity {
 
     void doDelete(List<File> files, boolean permanent) {
         final int[] fail = {0};
+        final List<File> noBin = new ArrayList<>();   // could not be moved to the bin: never deleted silently
         runBg(Lang.t("جارٍ الحذف…"), () -> {
             for (File f : files) {
                 if (restricted(f)) { if (!Sh.granted() || !Sh.rm(this, f)) fail[0]++; }
                 else if (permanent) { if (!delRec(f)) fail[0]++; }
-                else if (!toTrash(f)) { if (!delRec(f)) fail[0]++; }
+                else if (!toTrash(f)) noBin.add(f);
             }
         }, () -> {
             sel.clear(); toast(fail[0] == 0 ? Lang.t("تم") : Lang.t("فشل ") + fail[0] + Lang.t(" عنصر"));
+            if (!noBin.isEmpty()) {
+                dlg().setTitle(Lang.t("تعذر النقل للسلة لـ ") + noBin.size() + Lang.t(" عنصر"))
+                    .setMessage(Lang.t("ما اتحذفوا. تحب تحذفهم نهائياً؟ ما تقدر ترجعهم بعدها."))
+                    .setPositiveButton(Lang.t("حذف نهائي"), (d2, w2) -> doDelete(noBin, true))
+                    .setNegativeButton(Lang.t("إلغاء"), null).show();
+            }
             if (mode == 3) showDuplicatesOrCleanupAgain(); else showFiles();
             startScan();
         });
@@ -2227,8 +2236,9 @@ public class MainActivity extends Activity {
         sel.clear(); startScan(); showTrash();
     }
     void purge(List<File> files) {
+        final int[] pf = {0};
         dlg().setTitle(Lang.t("حذف نهائي لـ ") + files.size() + Lang.t(" عنصر؟")).setMessage(Lang.t("ما تقدر ترجعها بعدها."))
-            .setPositiveButton(Lang.t("حذف نهائي"), (d, w) -> runBg(Lang.t("جارٍ الحذف…"), () -> { for (File f : files) delRec(f); Map<String, String> m = trashMap(); saveTrash(m); }, () -> { sel.clear(); showTrash(); }))
+            .setPositiveButton(Lang.t("حذف نهائي"), (d, w) -> runBg(Lang.t("جارٍ الحذف…"), () -> { for (File f : files) { if (!delRec(f) && f.exists()) pf[0]++; } Map<String, String> m = trashMap(); saveTrash(m); }, () -> { sel.clear(); if (pf[0] > 0) toast(Lang.t("فشل حذف ") + pf[0] + Lang.t(" عنصر، بقوا في السلة")); showTrash(); }))
             .setNegativeButton(Lang.t("إلغاء"), null).show();
     }
 

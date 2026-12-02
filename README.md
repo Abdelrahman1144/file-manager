@@ -90,6 +90,7 @@ Every build is on the [Releases page](https://github.com/Abdelrahman1144/file-ma
 | [v3.1](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.1) | 22 | `cb2de495b8b23fae…` |
 | [v3.2](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.2) | 23 | `32fe4314da3f0b7e…` |
 | [v3.3](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.3) | 24 | `76dee4cdeda7a202…` |
+| [v3.4](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.4) | 25 | `421381322c2f17ab…` |
 
 Full notes: [CHANGELOG.md](CHANGELOG.md) · [releases-notes/](releases-notes/)
 
@@ -116,6 +117,8 @@ Build: JDK 17 and the Android SDK (build-tools 33, platform 33), then `KEYSTORE=
 
 - Every delete in the interface asks first: the confirmation dialog (to the recycle bin or permanent) and the separate confirmation in the recycle bin. The only delete without a dialog is the automatic emptying of the app's own recycle bin after its retention period. / كل حذف في الواجهة يسأل قبلها: نافذة التأكيد (للسلة أو نهائي) وتأكيد منفصل داخل السلة. الحذف الوحيد بدون نافذة هو التفريغ التلقائي لسلة التطبيق نفسها بعد مدة الاحتفاظ.
 - Below the interface, the delete code (in the app and in the Shizuku service) refuses to run on: an empty or relative path, a path with `.` or `..` or doubled slashes, a path outside the storage volumes, a storage volume root, and the folders `Android`, `Android/data` and `Android/obb` themselves. Symlinks are unlinked, never followed. A single delete is capped at 500,000 items and 64 levels deep. A refused delete deletes nothing, returns a failure and is logged. / تحت الواجهة، كود الحذف (في التطبيق وفي خدمة Shizuku) يرفض التنفيذ على: مسار فارغ أو نسبي، مسار فيه `.` أو `..` أو شرطات مكررة، مسار خارج وحدات التخزين، جذر وحدة التخزين، والمجلدات `Android` و`Android/data` و`Android/obb` نفسها. الروابط الرمزية تُفك ولا تُتبع. الحذف الواحد محدود بـ 500,000 عنصر و64 مستوى. الحذف المرفوض ما يحذف شي ويرجع فشل ويُسجَّل.
+- **3.4 additions / إضافات 3.4:** if "to bin" fails the app never falls back to a permanent delete on its own: it stops and asks a second time. Bin purges check their result and keep an entry for a retry when a delete fails. The Android/data and obb check in the UI compares resolved paths. Copy, move and mkdir in the Shizuku service use the same path rules and must stay inside the storage volumes, but writing inside Android/data and Android/obb is still allowed because managing them is a feature. / لو «للسلة» فشلت التطبيق ما يحذف نهائياً من نفسه: يوقف ويسأل مرة ثانية. تفريغ السلة يفحص النتيجة ويحتفظ بالعنصر لإعادة المحاولة لو فشل. فحص Android/data وobb في الواجهة يقارن المسارات الحقيقية. النسخ والنقل وإنشاء المجلد في خدمة Shizuku تستخدم نفس قواعد المسار وتبقى داخل وحدات التخزين، لكن الكتابة داخل Android/data وobb مسموحة لأن إدارتها ميزة.
+- **Not protected on purpose / غير محمي عن قصد:** `Android/media` is not protected, because people legitimately manage WhatsApp and similar media there. / `Android/media` غير محمي لأن الناس بتدير ميديا واتساب وغيره هناك فعلاً.
 - These guards were written and unit-checked on a computer for the path rules only. They have not been run on a phone. / هذه الحمايات كُتبت وفُحصت قواعد المسارات فيها على الكمبيوتر فقط، ولم تُشغَّل على هاتف.
 
 ## ⚠️ Status / الحالة

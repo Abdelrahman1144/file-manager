@@ -10,6 +10,20 @@ final class PathGuard {
 
     /** Returns null when the path may be deleted, otherwise a short reason. Never touches the disk except to resolve the path. */
     static String check(String raw) {
+        String[] out = new String[1];
+        String why = resolve(raw, out);
+        if (why != null) return why;
+        String rel = out[0];
+        if (rel.equals("Android") || rel.equals("Android/data") || rel.equals("Android/obb")) return "protected folder";
+        // If the final component is a symlink we only unlink it (see delete), so it is safe even if it points elsewhere.
+        return null;
+    }
+
+    /** For copy, move and mkdir targets and for copy sources: same path rules and storage volumes, but Android/data and obb are allowed. */
+    static String checkInside(String raw) { return resolve(raw, new String[1]); }
+
+    /** Normalization and volume rules. On success out[0] holds the path relative to its storage volume. */
+    private static String resolve(String raw, String[] out) {
         if (raw == null || raw.isEmpty()) return "empty path";
         if (raw.indexOf('\0') >= 0) return "NUL in path";
         if (raw.charAt(0) != '/') return "relative path";
@@ -29,9 +43,7 @@ final class PathGuard {
         else if (canon.startsWith("/data/media/") && s.length >= 3) { base = "/data/media/" + s[2]; vol = 3; }
         else return "outside storage volumes";
         if (s.length <= vol) return "volume root";
-        String rel = canon.substring(base.length() + 1);
-        if (rel.equals("Android") || rel.equals("Android/data") || rel.equals("Android/obb")) return "protected folder";
-        // If the final component is a symlink we only unlink it (see delete), so it is safe even if it points elsewhere.
+        out[0] = canon.substring(base.length() + 1);
         return null;
     }
 

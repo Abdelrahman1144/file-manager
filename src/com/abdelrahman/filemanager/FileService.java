@@ -34,21 +34,29 @@ public class FileService extends IFileService.Stub {
     }
 
     @Override public boolean copy(String s, String d) {
+        if (refused("copy", s, PathGuard.checkInside(s)) || refused("copy", d, PathGuard.checkInside(d))) return false;
         try { copyRec(new File(s), new File(d)); return true; } catch (Throwable t) { return false; }
     }
     @Override public boolean move(String s, String d) {
+        if (refused("move", s, PathGuard.check(s)) || refused("move", d, PathGuard.checkInside(d))) return false;
         File a = new File(s), b = new File(d);
         if (a.renameTo(b)) return true;
         try { copyRec(a, b); return delGuarded(a); } catch (Throwable t) { return false; }
     }
     @Override public boolean delete(String p) { return delGuarded(new File(p)); }
     /** Every delete in the service goes through PathGuard: bad or protected paths are refused and logged, nothing is deleted. */
+    /** Logs and returns true when a guard reason is present. */
+    static boolean refused(String op, String path, String why) {
+        if (why == null) return false;
+        try { android.util.Log.w("FileService", op + " refused: " + why + " (" + path + ")"); } catch (Throwable t) { }
+        return true;
+    }
     static boolean delGuarded(File f) {
         String why = PathGuard.delete(f);
         if (why != null) { try { android.util.Log.w("FileService", "delete refused: " + why + " (" + f.getPath() + ")"); } catch (Throwable t) { } return false; }
         return true;
     }
-    @Override public boolean mkdir(String p) { File f = new File(p); return f.isDirectory() || f.mkdirs(); }
+    @Override public boolean mkdir(String p) { if (refused("mkdir", p, PathGuard.checkInside(p))) return false; File f = new File(p); return f.isDirectory() || f.mkdirs(); }
     @Override public android.os.ParcelFileDescriptor open(String p) {
         try { return android.os.ParcelFileDescriptor.open(new File(p), android.os.ParcelFileDescriptor.MODE_READ_ONLY); } catch (Throwable t) { return null; }
     }
