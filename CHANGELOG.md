@@ -2,6 +2,22 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 1.1 (versionCode 2)
+
+- الصفحة الرئيسية اتغيرت: أيقونات مرسومة (بدون إيموجي)، حلقة المساحة، بلاطات التصنيفات، شبكة الأدوات.
+- معاينات للمحتوى: أول صفحة PDF، معاينة DOCX وXLSX وPPTX والنصوص، شارة الصورة والفيديو مع المدة، غلاف الصوت، أيقونة APK. تتحمل بالتدريج وتتخزن مؤقتاً.
+- زر معلومات بملخص قصير عن الملف.
+- بطاقات «زجاجية» فوق تدرج بنفسجي (ضبابية على أندرويد 12 فما فوق).
+- Shizuku اتكتب من جديد بخدمة UserService وسطر حالة في شاشة المجلد (لسه ما اتجرب على Shizuku حقيقي).
+- بلاطة «FILE» عامة للملفات بدون امتداد.
+
+- Home redesigned with drawn vector icons (no emoji), a storage ring, category tiles and a tools grid.
+- Content previews: PDF first page, DOCX/XLSX/PPTX/text preview, image and video badges with duration, audio cover art, APK icon. Loaded lazily and cached.
+- Info action with a short file summary.
+- Frosted glass cards over a violet gradient (blur on Android 12+).
+- Shizuku rewritten around a UserService, with a status line in the folder view (not tested against a real Shizuku yet).
+- Generic FILE tile for files without an extension.
+
 ## 1.0 (versionCode 1)
 
 - أول نسخة: واجهة عربية من اليمين لليسار، تصفح المجلدات، التصنيفات (صور، فيديو، صوت، مستندات، تطبيقات)، نسخ ونقل وإعادة تسمية وحذف ومشاركة، ترتيب وبحث، مساحة التخزين، كاشف الملفات المكررة، تنظيف التنزيلات، اختصار تثبيت APK، صلاحية كل الملفات، وأول محاولة لدعم Shizuku (معروف إنها ما اشتغلت).
