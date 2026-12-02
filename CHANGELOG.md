@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 2.9 (versionCode 20)
+
+- شريط التحديد السفلي صار بطاقة زجاجية عائمة: أيقونة مرسومة فوق تسمية بسطر واحد (نسخ، نقل، حذف، مشاركة، تسمية، معلومات، إخفاء، تبويب، مفضلة، الكل أو لا شيء، إغلاق)، بعرض متساوٍ وتمرير أفقي إذا زادت، مع عداد التحديد، وفي الثيمين وبالاتجاهين. شريط اللصق بنفس الشكل.
+
+- The bottom selection bar is now a floating glass card: a drawn icon above a one-line label (copy, move, delete, share, rename, info, hide, tab, favorite, all or none, close), equal widths and horizontal scrolling when crowded, with a selection counter, in both themes and both directions. The paste bar uses the same card.
+
 ## 2.8 (versionCode 19)
 
 - زر + يفتح تبويباً جديداً على الصفحة الرئيسية بدل نسخة من المجلد الحالي. شريط التبويبات يظهر كمان في الرئيسية لما يكون فيه أكثر من تبويب. «تبويب جديد» من تحديد مجلد يبقى يفتح ذلك المجلد.
