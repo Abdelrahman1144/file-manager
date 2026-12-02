@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 2.1 (versionCode 12)
+
+- إصلاح التباين في الثيم الداكن: عناوين المجموعات في «الملفات الجديدة» وأزرار «تثبيت» وشريحة «تحديد المجموعة» والمربع المحدد كانت بنفسجي غامق على كحلي، وصارت بلافندر فاتح (حوالي 9:1). الثيم الفاتح بدون تغيير.
+
+- Dark theme contrast fix: group headers in New files, the Install links, the Select group chip and the checked box were dark violet on navy. They now use a light lavender (about 9:1). The light theme is unchanged.
+
 ## 2.0 (versionCode 11)
 
 - زر «تحديد الكل / إلغاء التحديد» في الشريط العلوي لكل قوائم التحديد (الاقتراحات، المحلل، المكررات، السلة، قوائم المجموعات) وفي وضع التحديد بقوائم الملفات العادية، مع شريحة «تحديد المجموعة» على عنوان كل مجموعة في الاقتراحات. شريط الأسفل يعرض العدد والحجم الكلي.
