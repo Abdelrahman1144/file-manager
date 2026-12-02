@@ -2,6 +2,24 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 1.4 (versionCode 5)
+
+- بطاقات زجاجية لعناصر شبكة المجلدات وصفوف القوائم (زوايا مدورة، حد خفيف، ظل ناعم)، شريط علوي شفاف وشريط بحث زجاجي.
+- صفوف القوائم: صور مصغرة أكبر وشارات للحجم والتاريخ والمجلد، وشاشة فارغة مرتبة.
+- الصور والفيديو في شبكة من 3 أعمدة مع زر تبديل.
+- ملفات .trashed-* مخفية دائماً من قوائم الوسائط، وباقي الملفات المخفية تظهر بمفتاح «إظهار المخفي».
+- المجلدات اللي اسمها اسم حزمة تطبيق مثبت تعرض أيقونة التطبيق واسمه (صلاحية QUERY_ALL_PACKAGES، بدون إنترنت).
+- ثيم فاتح وداكن وحسب النظام.
+- المنظف اتكتب من جديد كشاشة اقتراحات: ملفات سلة النظام، مجلدات إعادة التدوير، المجلدات الفارغة، المؤقت والكاش، APK لتطبيقات مثبتة، تنزيلات مكررة، كاش واتساب القديم، تنزيلات غير مكتملة، ملفات ضخمة قديمة (مراجعة فقط). ما يتحدد شي تلقائياً، والحذف يروح لسلة التطبيق أولاً، ولا يُفحص Android/data أبداً.
+
+- Glass cards for folder grid items and list rows (rounded, light border, soft shadow), a translucent app bar and a glass search bar.
+- List rows: larger thumbnails, chips for size, date and folder, and a proper empty state.
+- Images and videos in a 3-column grid with a toggle.
+- .trashed-* files are always hidden from media lists. Other dot files show only with the show-hidden switch.
+- Folders named like an installed package show the app icon and label (uses QUERY_ALL_PACKAGES, no internet).
+- Light, dark and follow-system themes.
+- Cleaner rewritten as a suggestions screen: system trash files, app recycler folders, empty folders, temp and cache items, APKs of installed apps, duplicate downloads, old WhatsApp caches, partial downloads, huge old files (review only). Nothing is selected automatically, deletes go to the app recycle bin first, and Android/data is never scanned.
+
 ## 1.3 (versionCode 4)
 
 - كل صف في قوائم التحديد (محلل المساحة، المكررات، اقتراحات التنظيف، السلة، قوائم الملفات الجديدة) صار يبدأ بنفس الصورة المصغرة أو بلاطة النوع الموجودة في الشبكة، وتتحمل بالتدريج.
