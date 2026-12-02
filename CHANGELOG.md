@@ -2,6 +2,15 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 3.7 (versionCode 28)
+
+- فك RAR 5: فك الضغط صار يمر بمكتبة 7-Zip الأصلية، فيدعم RAR بكل نسخه (1 إلى 5) وكمان 7z وtar. (مكتبة صغيرة ARM فقط، حوالي 2 ميجابايت زيادة.) لو المكتبة ما اشتغلت على الجهاز يرجع لمكتبة junrar (RAR حتى 4).
+- ضغط ZIP: اختار ملفات ومجلدات ثم «ضغط»، اكتب الاسم، مع نسبة وإلغاء. بدون اتباع الروابط الرمزية، والملف الناتج ما يُضاف لنفسه. ZIP فقط (صنع RAR ممنوع برخصته).
+- الضغط على ملف أرشيف يعرض الآن «فك الضغط» أولاً مع «فتح بتطبيق آخر».
+- Extract RAR 5: extraction now goes through the native 7-Zip library, so RAR of every version (1 to 5), 7z and tar all work. (ARM only, about 2 MB larger.) If the library cannot start on a device it falls back to junrar (RAR up to 4).
+- Create ZIP: select files and folders, tap "Compress", type a name, with progress and cancel. Symlinks are not followed and the output is never added to itself. ZIP only (RAR creation is forbidden by its license).
+- Tapping an archive now offers "Extract" first, with "Open with another app" as the second choice.
+
 ## 3.6 (versionCode 27)
 
 - فك ضغط ZIP وRAR داخل التطبيق وبدون إنترنت: اختار الأرشيف ثم «فك الضغط» ثم «هنا» أو «لمجلد جديد» (باسم الأرشيف). يعرض النسبة والحجم ويقدر تلغي. أي اسم فيه `..` أو مسار مطلق أو حرف درايف يُتخطى (حماية zip-slip)، والملفات الموجودة ما تُستبدل (يُضاف ` (1)`). يفحص المساحة قبل الفك.

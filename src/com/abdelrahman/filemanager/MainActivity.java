@@ -186,7 +186,7 @@ public class MainActivity extends Activity {
         sRow(c4, "clock", "تفريغ السلة تلقائياً", trashDaysName(), this::trashDaysDialog);
         sRow(c4, "trash", "فتح السلة", null, () -> showTrash());
         LinearLayout c5 = sCard(l, "عن التطبيق");
-        sRow(c5, "info", Lang.t("مدير الملفات 3.6"), Lang.t("بدون إنترنت. كل شي يشتغل على جهازك فقط."), null);
+        sRow(c5, "info", Lang.t("مدير الملفات 3.7"), Lang.t("بدون إنترنت. كل شي يشتغل على جهازك فقط."), null);
         c5.addView(sig());
         TextView gh = label("github.com/Abdelrahman1144", 13, ACC, false);
         gh.setPaintFlags(gh.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
@@ -1028,7 +1028,7 @@ public class MainActivity extends Activity {
     }
 
     void about() {
-        dlg().setTitle(Lang.t("مدير الملفات 3.6"))
+        dlg().setTitle(Lang.t("مدير الملفات 3.7"))
             .setMessage(Lang.t("بدون صلاحية إنترنت وبدون خوادم محلية. كل شي يشتغل على جهازك فقط.\n\nShizuku اختياري للوصول إلى Android/data وAndroid/obb.") + "\n\n" + Lang.t("صنع بواسطة") + "\nAbdElrahman\ngithub.com/Abdelrahman1144")
             .setPositiveButton(Lang.t("تمام"), null).setNeutralButton(Lang.t("المظهر"), (d, w) -> themeDialog())
             .setNegativeButton(Lang.t("اللغة"), (d, w) -> langDialog()).show();
@@ -1725,6 +1725,7 @@ public class MainActivity extends Activity {
             acts.add(new Object[]{"move", Lang.t("نقل"), 0, (View.OnClickListener) v -> setClip(true)});
             acts.add(new Object[]{"trash", Lang.t("حذف"), 1, (View.OnClickListener) v -> confirmDelete(selFiles())});
             acts.add(new Object[]{"share", Lang.t("مشاركة"), 0, (View.OnClickListener) v -> share(selFiles())});
+            acts.add(new Object[]{"folderplus", Lang.t("ضغط"), 0, (View.OnClickListener) v -> compressDialog(selFiles())});
             if (sel.size() == 1) {
                 File one = selFiles().get(0);
                 if (Archives.isArchive(one)) acts.add(new Object[]{"archive", Lang.t("فك الضغط"), 0, (View.OnClickListener) v -> extractDialog(one)});
@@ -1943,11 +1944,60 @@ public class MainActivity extends Activity {
     }
 
 
+
+    // ---------- create ZIP ----------
+    void compressDialog(List<File> items) {
+        for (File f : items) if (restricted(f)) { toast(Lang.t("الضغط داخل Android/data غير مدعوم")); return; }
+        final File parent = mode == 1 && curDir != null && !restricted(curDir) ? curDir : items.get(0).getParentFile();
+        String def = items.size() == 1 ? Archives.baseName(items.get(0)) : (parent.getName().isEmpty() ? "Archive" : parent.getName());
+        if (items.size() == 1 && items.get(0).isDirectory()) def = items.get(0).getName();
+        final EditText e = styled(new EditText(this));
+        e.setText(def); e.setSelectAllOnFocus(true); e.setSingleLine(true);
+        dlg().setTitle(Lang.t("ضغط ") + items.size() + Lang.t(" عنصر إلى ZIP")).setView(e)
+            .setMessage(Lang.t("اسم الملف (بدون .zip)، في: ") + parent.getPath())
+            .setPositiveButton(Lang.t("ضغط"), (d, w) -> {
+                String nm = e.getText().toString().trim().replace("/", "_").replace("\\", "_");
+                if (nm.isEmpty() || nm.equals(".") || nm.equals("..")) { toast(Lang.t("الاسم غير صالح")); return; }
+                if (nm.toLowerCase(java.util.Locale.ROOT).endsWith(".zip")) nm = nm.substring(0, nm.length() - 4);
+                File out = new File(parent, nm + ".zip");
+                for (int i = 1; out.exists(); i++) out = new File(parent, nm + " (" + i + ").zip");
+                runCompress(items, out);
+            })
+            .setNegativeButton(Lang.t("إلغاء"), null).show();
+    }
+
+    void runCompress(List<File> items, File out) {
+        final java.util.concurrent.atomic.AtomicBoolean cancel = new java.util.concurrent.atomic.AtomicBoolean(false);
+        final AlertDialog pd = dlg().setTitle(Lang.t("جارٍ الضغط…")).setMessage(out.getName()).setCancelable(false)
+            .setNegativeButton(Lang.t("إلغاء"), (d, w) -> cancel.set(true)).create();
+        pd.show();
+        final long[] last = {0};
+        new Thread(() -> {
+            final Archives.Result r = Archives.zipCreate(items, out, (done, total, name) -> {
+                long now = System.currentTimeMillis();
+                if (now - last[0] < 200) return;
+                last[0] = now;
+                final String msg = out.getName() + "\n" + (total > 0 ? (int) (done * 100 / total) + "%  " : "") + fmtL(done) + (total > 0 ? " / " + fmtL(total) : "") + "\n" + name;
+                runOnUiThread(() -> { if (pd.isShowing()) pd.setMessage(msg); });
+            }, cancel);
+            runOnUiThread(() -> {
+                if (pd.isShowing()) pd.dismiss();
+                String res;
+                if (r.cancelled) res = Lang.t("أُلغي الضغط ولم يُنشأ ملف.");
+                else if (r.error != null) res = r.error.equals("no space") ? Lang.t("المساحة ما تكفي.") : r.error.equals("too big") ? Lang.t("الحجم أكبر من 3.9 جيجابايت، ما يدعمه ZIP هنا.") : r.error.equals("empty") ? Lang.t("ما فيه ملفات للضغط.") : Lang.t("تعذر الضغط: ") + r.error;
+                else res = Lang.t("تم الضغط: ") + out.getName() + "\n" + r.files + Lang.t(" ملف") + (r.folders > 0 ? Lang.t(" و") + r.folders + Lang.t(" مجلد") : "") + " • " + fmtL(out.length()) + (r.failed > 0 ? "\n" + Lang.t("فشل ") + r.failed + Lang.t(" عنصر") : "");
+                dlg().setTitle(Lang.t("ضغط")).setMessage(res)
+                    .setNegativeButton(Lang.t("تمام"), (d, w) -> { sel.clear(); refreshScreen(); startScan(); }).show();
+                sel.clear(); startScan();
+            });
+        }).start();
+    }
+
     // ---------- extract ZIP / RAR ----------
     void extractDialog(File a) {
         if (restricted(a)) { toast(Lang.t("فك الضغط داخل Android/data غير مدعوم")); return; }
         File parent = a.getParentFile();
-        String note = Archives.isRar(a) ? Lang.t("RAR: يدعم حتى RAR 4 على أندرويد 8.0 فأحدث. ملفات RAR 5 والمحمية بكلمة سر غير مدعومة.") : Lang.t("ZIP: الملفات المحمية بكلمة سر غير مدعومة.");
+        String note = !a.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".zip") ? Lang.t("RAR (بما فيه RAR 5) و7z وtar: المحمية بكلمة سر غير مدعومة.") : Lang.t("ZIP: الملفات المحمية بكلمة سر غير مدعومة.");
         dlg().setTitle(Lang.t("فك الضغط: ") + a.getName())
             .setMessage(Lang.t("الحجم: ") + fmtL(a.length()) + "\n\n" + note)
             .setPositiveButton(Lang.t("لمجلد جديد"), (d, w) -> runExtract(a, Archives.uniqueDir(parent, Archives.baseName(a))))
@@ -1987,7 +2037,8 @@ public class MainActivity extends Activity {
     String errText(String e) {
         switch (e) {
             case "rar-old": return Lang.t("فك RAR يحتاج أندرويد 8.0 أو أحدث. ZIP يشتغل على كل الإصدارات.");
-            case "rar5": return Lang.t("ملفات RAR 5 غير مدعومة. المدعوم حتى RAR 4.");
+            case "rar5": return Lang.t("ملفات RAR 5 غير مدعومة في هذا الجهاز.");
+            case "native": return Lang.t("مكتبة فك 7z/tar ما اشتغلت على هذا الجهاز.");
             case "encrypted": return Lang.t("الأرشيف محمي بكلمة سر وهذا غير مدعوم.");
             case "corrupt": return Lang.t("الأرشيف تالف أو مو بصيغة RAR/ZIP صحيحة.");
             case "no space": return Lang.t("المساحة ما تكفي لفك الضغط.");
@@ -2243,7 +2294,18 @@ public class MainActivity extends Activity {
         startActivity(Intent.createChooser(i, Lang.t("مشاركة")));
     }
 
+    /** Tapping an archive offers the built-in extractor first, with the system chooser as the second choice. */
     void openFile(File f) {
+        if (Archives.isArchive(f) && !restricted(f)) {
+            dlg().setTitle(f.getName()).setMessage(Lang.t("الحجم: ") + fmtL(f.length()))
+                .setPositiveButton(Lang.t("فك الضغط"), (d, w) -> extractDialog(f))
+                .setNeutralButton(Lang.t("فتح بتطبيق آخر"), (d, w) -> openExternal(f))
+                .setNegativeButton(Lang.t("إلغاء"), null).show();
+            return;
+        }
+        openExternal(f);
+    }
+    void openExternal(File f) {
         Uri u = ShareProvider.uriFor(f);
         Intent i = new Intent(Intent.ACTION_VIEW);
         i.setDataAndType(u, ShareProvider.mimeOf(f));
