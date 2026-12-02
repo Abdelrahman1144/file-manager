@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 2.7 (versionCode 18)
+
+- التطبيق دائماً يفتح على الصفحة الرئيسية بتبويب واحد بعد الإغلاق الكامل. التبويبات ما تُحفظ بين التشغيلات، وتبقى شغالة وأنت داخل التطبيق.
+
+- The app always opens on Home with one fresh tab after a full close. Tabs are no longer saved between launches, and keep working while the app is alive.
+
 ## 2.6 (versionCode 17)
 
 - تبويبات مثل كروم فوق قائمة الملفات: كل تبويب مجلد، زر +، وإغلاق بـ ✕ أو بضغطة مطوّلة، تمرير أفقي، التبويب النشط بنفسجي، وكل تبويب يحتفظ بمساره ومكان التمرير والتحديد والبحث. خيار «تبويب جديد» لمجلد محدد. حد أقصى 20 تبويباً.
