@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 1.3 (versionCode 4)
+
+- كل صف في قوائم التحديد (محلل المساحة، المكررات، اقتراحات التنظيف، السلة، قوائم الملفات الجديدة) صار يبدأ بنفس الصورة المصغرة أو بلاطة النوع الموجودة في الشبكة، وتتحمل بالتدريج.
+
+- Every row in the select-style lists (space analyzer, duplicates, cleanup suggestions, trash, New files groups) now starts with the same lazy thumbnail or type tile as the grid.
+
 ## 1.2 (versionCode 3)
 
 - الضغط على عنوان مجموعة في «الملفات الجديدة» يفتح قائمتها كاملة (نفس الفترة ونفس المجلد)، الأحدث أولاً. الضغطة تفتح الملف والضغط المطوّل يحدده.
