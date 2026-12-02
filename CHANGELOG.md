@@ -2,6 +2,14 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 1.6 (versionCode 7)
+
+- الثيم الافتراضي رجع فاتح (المظهر الزجاجي الفاتح من 1.4). الداكن اختياري من القائمة أو الإعدادات.
+- الثيم الداكن اتعدل: خلفية كحلية بنفسجية عميقة، بطاقات شفافة كحلية، نص أبيض، أيقونات أفتح، نسبة حلقة المساحة مقروءة، وشريط الحالة بنفس لون الخلفية.
+
+- Default theme is light again (the bright glass look of 1.4). Dark is opt-in from the menu or settings.
+- Dark theme reworked: deep navy-violet background, translucent navy cards, white text, brighter icons, readable storage ring and a status bar that matches the background.
+
 ## 1.5 (versionCode 6)
 
 - شاشة دليل Shizuku: 3 خطوات قصيرة بالعربي مع أزرار (فتح Shizuku، فتح خيارات المطوّر، منح الإذن) وسطر حالة. تحل محل الإعداد بضغطة واحدة القديم. لسه بدون صلاحية إنترنت.
