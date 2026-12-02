@@ -495,7 +495,7 @@ public class MainActivity extends Activity {
             case "excel": return in(e, "xlsx xls xlsm xlsb ods");
             case "word": return in(e, "doc docx docm odt rtf");
             case "text": return in(e, "txt log md");
-            case "pkg": return in(e, "apk xapk apks apkm aab pkg");
+            case "pkg": return e.equals("pkg");
             case "archives": return in(e, "zip rar 7z tar gz tgz bz2 xz");
             case "all": return true;
         }
