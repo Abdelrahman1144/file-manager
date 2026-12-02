@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 2.4 (versionCode 15)
+
+- قائمة Shizuku تعرض أخطاء واضحة (ممنوع الوصول، غير قابل للقراءة) وتعد العناصر اللي ما قدرت تقرأها بدل ما تعرض «فاضي» بصمت. وبعد قراءة ناجحة بدون أخطاء تكتب «المجلد فاضي فعلاً».
+
+- Shizuku listing reports explicit errors (access denied, not readable) and counts unreadable entries instead of silently showing empty. After a successful read with no errors it says the folder is really empty.
+
 ## 2.3 (versionCode 14)
 
 - معاينات لملفات مجلدات Shizuku (Android/data وobb): خدمة Shizuku تفتح الملف وتمرر ParcelFileDescriptor عبر Binder، فتظهر الصور (بعينة مصغرة) وإطارات الفيديو مع المدة وغلاف الصوت وأول صفحة PDF، وAPK وDOCX وXLSX وPPTX والنصوص عبر نسخة مؤقتة صغيرة. تخزين مؤقت للصور المصغرة على القرص (حد 40 ميجا). لو فشل تظهر رسالة بالسبب.
