@@ -2,6 +2,13 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 3.3 (versionCode 24)
+
+- حماية الحذف: كل الحذف (في التطبيق وفي خدمة Shizuku) يمر بفحص مسار مشترك يرفض المسارات الفارغة والنسبية و`..` والروابط الرمزية الخارجة والجذور المحمية (جذر التخزين، Android، Android/data، Android/obb) وأي حذف أكبر من 500,000 عنصر أو أعمق من 64 مستوى. الحذف المرفوض ما يحذف شي ويُسجَّل. كل حذف في الواجهة كان وما زال بتأكيد.
+- قسم «الصلاحيات والأمان» في README بالعربي والإنجليزي.
+- Delete guards: every delete (in the app and in the Shizuku service) goes through a shared path check that refuses empty and relative paths, `..`, symlink escapes, protected roots (storage root, Android, Android/data, Android/obb) and any delete over 500,000 items or 64 levels. A refused delete deletes nothing and is logged. Every delete in the UI already asked for confirmation.
+- New "Permissions and safety" README section in Arabic and English.
+
 ## 3.2 (versionCode 23)
 
 - أيقونة المظهر الفاتح بقت فاتحة فعلاً: خلفية لافندر/أبيض زجاجية مع مجلد بنفسجي وحافة بنفسجية خفيفة عشان تبان على أي خلفية. الأيقونة الداكنة زي ما هي.

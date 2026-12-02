@@ -8,7 +8,7 @@ File Explorer: an offline file manager for Android with an Arabic right-to-left 
 
 ![release](https://img.shields.io/github/v/release/Abdelrahman1144/file-manager?color=6d28d9&label=release) ![downloads](https://img.shields.io/github/downloads/Abdelrahman1144/file-manager/total?color=16a34a&label=downloads) ![platform](https://img.shields.io/badge/platform-Android-3ddc84?logo=android&logoColor=white) ![stars](https://img.shields.io/github/stars/Abdelrahman1144/file-manager?style=flat&color=eab308) ![min Android](https://img.shields.io/badge/min%20Android-7.0%2B-0d9488) ![language](https://img.shields.io/badge/language-AR%20%7C%20EN-e11d48) ![internet](https://img.shields.io/badge/INTERNET%20permission-none-7c3aed)
 
-[✨ Features](#-features--المزايا) · [🎨 Design](#-design--التصميم) · [📊 Overview](#-overview--نظرة-عامة) · [📥 Install](#-install--التثبيت) · [📦 Releases](#-releases--الإصدارات) · [🧩 Source](#-source--المصدر)
+[✨ Features](#-features--المزايا) · [🎨 Design](#-design--التصميم) · [📊 Overview](#-overview--نظرة-عامة) · [📥 Install](#-install--التثبيت) · [🛡️ Safety](#️-permissions-and-safety--الصلاحيات-والأمان) · [📦 Releases](#-releases--الإصدارات) · [🧩 Source](#-source--المصدر)
 
 </div>
 
@@ -89,6 +89,7 @@ Every build is on the [Releases page](https://github.com/Abdelrahman1144/file-ma
 | [v3.0](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.0) | 21 | `8f93f771b6b94cc4…` |
 | [v3.1](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.1) | 22 | `cb2de495b8b23fae…` |
 | [v3.2](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.2) | 23 | `32fe4314da3f0b7e…` |
+| [v3.3](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.3) | 24 | `76dee4cdeda7a202…` |
 
 Full notes: [CHANGELOG.md](CHANGELOG.md) · [releases-notes/](releases-notes/)
 
@@ -100,6 +101,22 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) · [releases-notes/](releases-notes/)
 The source folder holds the latest version only. Versions v1.0 to v2.8 are published as signed APKs with their notes. / مجلد المصدر يحوي آخر نسخة فقط. النسخ من v1.0 إلى v2.8 منشورة كملفات APK موقّعة مع شرحها.
 
 Build: JDK 17 and the Android SDK (build-tools 33, platform 33), then `KEYSTORE=your.jks KEYSTORE_PASSWORD=... ./build.sh`. The signing key is not published, so a build you make will not update over the official one. / البناء: JDK 17 وAndroid SDK، ثم الأمر أعلاه. مفتاح التوقيع غير منشور، فما تبنيه بنفسك لن يتحدّث فوق النسخة الرسمية.
+
+## 🛡️ Permissions and safety / الصلاحيات والأمان
+
+| Permission | Why it is needed | الصلاحية | ليه محتاجها |
+|---|---|---|---|
+| `MANAGE_EXTERNAL_STORAGE` (all files access) | A file manager has to list, open, copy, move and delete files in every folder. Android has no narrower permission for this. | الوصول لكل الملفات | مدير الملفات لازم يعرض وينسخ وينقل ويحذف الملفات في كل المجلدات. أندرويد ما فيه صلاحية أضيق لده. |
+| `REQUEST_INSTALL_PACKAGES` | Only to open an APK you tap, so Android can show its installer. The app never installs anything by itself. | تثبيت الحزم | فقط لفتح ملف APK تضغط عليه ويظهر مثبّت أندرويد. التطبيق ما يثبت شي من نفسه. |
+| `QUERY_ALL_PACKAGES` | To show the real app name and icon for folders named like a package (Android/data, Android/obb) and for APK files. | قراءة قائمة التطبيقات | لعرض اسم وأيقونة التطبيق الحقيقي لمجلدات Android/data وobb وملفات APK. |
+| Shizuku (optional) | Lets you browse Android/data and Android/obb, which Android hides from normal apps. You grant it in the Shizuku app, and you can skip it. | Shizuku (اختياري) | يتيح لك تتصفح Android/data وobb اللي أندرويد يخفيها. تفعّله من تطبيق Shizuku وتقدر تتجاهله. |
+| No INTERNET | The app cannot connect to a network at all. | بدون إنترنت | التطبيق ما يقدر يتصل بأي شبكة أصلاً. |
+
+**Delete safety (3.3) / أمان الحذف (3.3)**
+
+- Every delete in the interface asks first: the confirmation dialog (to the recycle bin or permanent) and the separate confirmation in the recycle bin. The only delete without a dialog is the automatic emptying of the app's own recycle bin after its retention period. / كل حذف في الواجهة يسأل قبلها: نافذة التأكيد (للسلة أو نهائي) وتأكيد منفصل داخل السلة. الحذف الوحيد بدون نافذة هو التفريغ التلقائي لسلة التطبيق نفسها بعد مدة الاحتفاظ.
+- Below the interface, the delete code (in the app and in the Shizuku service) refuses to run on: an empty or relative path, a path with `.` or `..` or doubled slashes, a path outside the storage volumes, a storage volume root, and the folders `Android`, `Android/data` and `Android/obb` themselves. Symlinks are unlinked, never followed. A single delete is capped at 500,000 items and 64 levels deep. A refused delete deletes nothing, returns a failure and is logged. / تحت الواجهة، كود الحذف (في التطبيق وفي خدمة Shizuku) يرفض التنفيذ على: مسار فارغ أو نسبي، مسار فيه `.` أو `..` أو شرطات مكررة، مسار خارج وحدات التخزين، جذر وحدة التخزين، والمجلدات `Android` و`Android/data` و`Android/obb` نفسها. الروابط الرمزية تُفك ولا تُتبع. الحذف الواحد محدود بـ 500,000 عنصر و64 مستوى. الحذف المرفوض ما يحذف شي ويرجع فشل ويُسجَّل.
+- These guards were written and unit-checked on a computer for the path rules only. They have not been run on a phone. / هذه الحمايات كُتبت وفُحصت قواعد المسارات فيها على الكمبيوتر فقط، ولم تُشغَّل على هاتف.
 
 ## ⚠️ Status / الحالة
 

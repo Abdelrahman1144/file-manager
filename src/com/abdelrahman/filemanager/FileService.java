@@ -39,9 +39,15 @@ public class FileService extends IFileService.Stub {
     @Override public boolean move(String s, String d) {
         File a = new File(s), b = new File(d);
         if (a.renameTo(b)) return true;
-        try { copyRec(a, b); return delRec(a); } catch (Throwable t) { return false; }
+        try { copyRec(a, b); return delGuarded(a); } catch (Throwable t) { return false; }
     }
-    @Override public boolean delete(String p) { return delRec(new File(p)); }
+    @Override public boolean delete(String p) { return delGuarded(new File(p)); }
+    /** Every delete in the service goes through PathGuard: bad or protected paths are refused and logged, nothing is deleted. */
+    static boolean delGuarded(File f) {
+        String why = PathGuard.delete(f);
+        if (why != null) { try { android.util.Log.w("FileService", "delete refused: " + why + " (" + f.getPath() + ")"); } catch (Throwable t) { } return false; }
+        return true;
+    }
     @Override public boolean mkdir(String p) { File f = new File(p); return f.isDirectory() || f.mkdirs(); }
     @Override public android.os.ParcelFileDescriptor open(String p) {
         try { return android.os.ParcelFileDescriptor.open(new File(p), android.os.ParcelFileDescriptor.MODE_READ_ONLY); } catch (Throwable t) { return null; }
@@ -60,10 +66,6 @@ public class FileService extends IFileService.Stub {
             }
             d.setLastModified(s.lastModified());
         }
-    }
-    static boolean delRec(File f) {
-        if (f.isDirectory() && !isLink(f)) { File[] fs = f.listFiles(); if (fs != null) for (File c : fs) delRec(c); }
-        return f.delete();
     }
     static boolean isLink(File f) {
         try { return !f.getCanonicalPath().equals(new File(f.getParentFile().getCanonicalFile(), f.getName()).getPath()); } catch (IOException e) { return false; }
