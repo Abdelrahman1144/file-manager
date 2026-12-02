@@ -26,6 +26,7 @@ File Explorer: an offline file manager for Android with an Arabic right-to-left 
 | 📊 | Storage analyzer, duplicate finder (size then hash), recycle bin with auto-empty | محلل مساحة، كاشف مكرر (الحجم ثم البصمة)، سلة محذوفات بتفريغ تلقائي |
 | 🔐 | Optional [Shizuku](https://shizuku.rikka.app/) for Android/data and Android/obb, with previews | دعم [Shizuku](https://shizuku.rikka.app/) اختياري لـ Android/data وobb، مع المعاينات |
 | 🌗 | Light, dark and system themes, Arabic, English or system language | ثيم فاتح وداكن وحسب النظام، لغة عربية أو إنجليزية أو حسب النظام |
+| 📦 | Extract ZIP and RAR offline: here or to a new folder, with progress and cancel. Zip-slip safe (names with `..`, absolute paths or drive letters are skipped). RAR up to version 4 on Android 8.0+; RAR 5 and password-protected archives are not supported | فك ZIP وRAR بدون إنترنت: هنا أو لمجلد جديد، مع تقدم وإلغاء. محمي من zip-slip (الأسماء اللي فيها `..` أو مسار مطلق تُتخطى). RAR حتى النسخة 4 على أندرويد 8.0 فأحدث؛ RAR 5 والمحمي بكلمة سر غير مدعوم |
 | 🚫 | **No INTERNET permission, no network ports, no ads, no analytics** | **بدون صلاحية إنترنت، بدون منافذ شبكة، بدون إعلانات، بدون تحليلات** |
 
 **Privacy note / ملاحظة خصوصية:** the app cannot connect to the internet at all. See [PRIVACY.md](PRIVACY.md). / التطبيق لا يقدر يتصل بالإنترنت أصلاً. شوف [PRIVACY.md](PRIVACY.md).
@@ -42,7 +43,7 @@ File Explorer: an offline file manager for Android with an Arabic right-to-left 
 | ✏️ | All icons are drawn in code (vector), no image assets and no emoji in the UI | كل الأيقونات مرسومة بالكود (متجهية)، بدون صور جاهزة وبدون إيموجي في الواجهة |
 | 🪟 | Glass bottom sheets for choosers and a floating glass selection bar | نوافذ اختيار زجاجية من الأسفل وشريط تحديد زجاجي عائم |
 
-Original code written from scratch. It contains no code, assets or decompiled material from any other app. / الكود أصلي ومكتوب من الصفر، بدون أي كود أو موارد أو مواد مفكوكة من تطبيق آخر.
+Original code written from scratch. It contains no code, assets or decompiled material from any other app. The only third-party code is listed in [THIRD_PARTY.md](THIRD_PARTY.md) (Shizuku API, and junrar for RAR). / الكود أصلي ومكتوب من الصفر، بدون أي كود أو موارد أو مواد مفكوكة من تطبيق آخر.
 
 ## 📊 Overview / نظرة عامة
 
@@ -92,13 +93,14 @@ Every build is on the [Releases page](https://github.com/Abdelrahman1144/file-ma
 | [v3.3](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.3) | 24 | `76dee4cdeda7a202…` |
 | [v3.4](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.4) | 25 | `421381322c2f17ab…` |
 | [v3.5](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.5) | 26 | `1b7eadf647cfc6f2…` |
+| [v3.6](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.6) | 27 | `a75595251f04d4f7…` |
 
 Full notes: [CHANGELOG.md](CHANGELOG.md) · [releases-notes/](releases-notes/)
 
 ## 🧩 Source / المصدر
 
 - `src/`: Java code (the source of the latest release). / أكواد Java (مصدر آخر إصدار).
-- `res/`, `assets/`, `libs/` (Shizuku API jars), `AndroidManifest.xml`, `build.sh`
+- `res/`, `assets/`, `libs/` (Shizuku API jars, junrar and slf4j-api, see [THIRD_PARTY.md](THIRD_PARTY.md)), `AndroidManifest.xml`, `build.sh`
 
 The source folder holds the latest version only. Versions v1.0 to v2.8 are published as signed APKs with their notes. / مجلد المصدر يحوي آخر نسخة فقط. النسخ من v1.0 إلى v2.8 منشورة كملفات APK موقّعة مع شرحها.
 

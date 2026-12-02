@@ -186,7 +186,7 @@ public class MainActivity extends Activity {
         sRow(c4, "clock", "تفريغ السلة تلقائياً", trashDaysName(), this::trashDaysDialog);
         sRow(c4, "trash", "فتح السلة", null, () -> showTrash());
         LinearLayout c5 = sCard(l, "عن التطبيق");
-        sRow(c5, "info", Lang.t("مدير الملفات 3.5"), Lang.t("بدون إنترنت. كل شي يشتغل على جهازك فقط."), null);
+        sRow(c5, "info", Lang.t("مدير الملفات 3.6"), Lang.t("بدون إنترنت. كل شي يشتغل على جهازك فقط."), null);
         c5.addView(sig());
         TextView gh = label("github.com/Abdelrahman1144", 13, ACC, false);
         gh.setPaintFlags(gh.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
@@ -1028,7 +1028,7 @@ public class MainActivity extends Activity {
     }
 
     void about() {
-        dlg().setTitle(Lang.t("مدير الملفات 3.5"))
+        dlg().setTitle(Lang.t("مدير الملفات 3.6"))
             .setMessage(Lang.t("بدون صلاحية إنترنت وبدون خوادم محلية. كل شي يشتغل على جهازك فقط.\n\nShizuku اختياري للوصول إلى Android/data وAndroid/obb.") + "\n\n" + Lang.t("صنع بواسطة") + "\nAbdElrahman\ngithub.com/Abdelrahman1144")
             .setPositiveButton(Lang.t("تمام"), null).setNeutralButton(Lang.t("المظهر"), (d, w) -> themeDialog())
             .setNegativeButton(Lang.t("اللغة"), (d, w) -> langDialog()).show();
@@ -1727,6 +1727,7 @@ public class MainActivity extends Activity {
             acts.add(new Object[]{"share", Lang.t("مشاركة"), 0, (View.OnClickListener) v -> share(selFiles())});
             if (sel.size() == 1) {
                 File one = selFiles().get(0);
+                if (Archives.isArchive(one)) acts.add(new Object[]{"archive", Lang.t("فك الضغط"), 0, (View.OnClickListener) v -> extractDialog(one)});
                 acts.add(new Object[]{"rename", Lang.t("تسمية"), 0, (View.OnClickListener) v -> rename(one)});
                 if (!restricted(one) && !one.isDirectory()) acts.add(new Object[]{"info", Lang.t("معلومات"), 0, (View.OnClickListener) v -> showInfo(one)});
                 if (one.isDirectory() && !restricted(one)) acts.add(new Object[]{"eyeoff", Lang.t("إخفاء"), 0, (View.OnClickListener) v -> { Set<String> h = hiddenSet(); h.add(one.getPath()); prefs().edit().putStringSet("hide", h).apply(); sel.clear(); toast(Lang.t("أُخفي. تقدر تظهره من الأدوات ← قائمة الإخفاء")); showFiles(); startScan(); }});
@@ -1939,6 +1940,59 @@ public class MainActivity extends Activity {
         m.put(tn, f.getPath());
         saveTrash(m);
         return true;
+    }
+
+
+    // ---------- extract ZIP / RAR ----------
+    void extractDialog(File a) {
+        if (restricted(a)) { toast(Lang.t("فك الضغط داخل Android/data غير مدعوم")); return; }
+        File parent = a.getParentFile();
+        String note = Archives.isRar(a) ? Lang.t("RAR: يدعم حتى RAR 4 على أندرويد 8.0 فأحدث. ملفات RAR 5 والمحمية بكلمة سر غير مدعومة.") : Lang.t("ZIP: الملفات المحمية بكلمة سر غير مدعومة.");
+        dlg().setTitle(Lang.t("فك الضغط: ") + a.getName())
+            .setMessage(Lang.t("الحجم: ") + fmtL(a.length()) + "\n\n" + note)
+            .setPositiveButton(Lang.t("لمجلد جديد"), (d, w) -> runExtract(a, Archives.uniqueDir(parent, Archives.baseName(a))))
+            .setNeutralButton(Lang.t("هنا"), (d, w) -> runExtract(a, parent))
+            .setNegativeButton(Lang.t("إلغاء"), null).show();
+    }
+
+    void runExtract(File a, File dest) {
+        final java.util.concurrent.atomic.AtomicBoolean cancel = new java.util.concurrent.atomic.AtomicBoolean(false);
+        final AlertDialog pd = dlg().setTitle(Lang.t("جارٍ فك الضغط…")).setMessage(a.getName()).setCancelable(false)
+            .setNegativeButton(Lang.t("إلغاء"), (d, w) -> cancel.set(true)).create();
+        pd.show();
+        final long[] last = {0};
+        new Thread(() -> {
+            final Archives.Result r = Archives.extract(a, dest, (done, total, name) -> {
+                long now = System.currentTimeMillis();
+                if (now - last[0] < 200) return;
+                last[0] = now;
+                final String msg = a.getName() + "\n" + (total > 0 ? (int) (done * 100 / total) + "%  " : "") + fmtL(done) + (total > 0 ? " / " + fmtL(total) : "") + "\n" + name;
+                runOnUiThread(() -> { if (pd.isShowing()) pd.setMessage(msg); });
+            }, cancel);
+            runOnUiThread(() -> {
+                if (pd.isShowing()) pd.dismiss();
+                String res;
+                if (r.cancelled) res = Lang.t("أُلغي فك الضغط. الملفات اللي اتفكت بقيت في: ") + dest.getPath();
+                else if (r.error != null) res = errText(r.error);
+                else res = Lang.t("تم فك ") + r.files + Lang.t(" ملف") + (r.folders > 0 ? Lang.t(" و") + r.folders + Lang.t(" مجلد") : "") + " (" + fmtL(r.bytes) + ")\n" + dest.getPath();
+                if (!r.cancelled && r.error == null && r.skipped() > 0)
+                    res += "\n\n" + Lang.t("تم تخطي ") + r.skipped() + Lang.t(" عنصر: ") + (r.skippedUnsafe > 0 ? r.skippedUnsafe + Lang.t(" بمسار غير آمن، ") : "") + (r.skippedEncrypted > 0 ? r.skippedEncrypted + Lang.t(" محمي بكلمة سر، ") : "") + (r.failed > 0 ? r.failed + Lang.t(" فشل") : "");
+                dlg().setTitle(Lang.t("فك الضغط")).setMessage(res)
+                    .setPositiveButton(Lang.t("افتح المجلد"), (d, w) -> { sel.clear(); curDir = dest; mode = 1; query = ""; showFiles(); startScan(); })
+                    .setNegativeButton(Lang.t("تمام"), (d, w) -> { sel.clear(); refreshScreen(); startScan(); }).show();
+                startScan();
+            });
+        }).start();
+    }
+    String errText(String e) {
+        switch (e) {
+            case "rar-old": return Lang.t("فك RAR يحتاج أندرويد 8.0 أو أحدث. ZIP يشتغل على كل الإصدارات.");
+            case "rar5": return Lang.t("ملفات RAR 5 غير مدعومة. المدعوم حتى RAR 4.");
+            case "encrypted": return Lang.t("الأرشيف محمي بكلمة سر وهذا غير مدعوم.");
+            case "corrupt": return Lang.t("الأرشيف تالف أو مو بصيغة RAR/ZIP صحيحة.");
+            case "no space": return Lang.t("المساحة ما تكفي لفك الضغط.");
+            default: return Lang.t("تعذر فك الضغط: ") + e;
+        }
     }
 
     void confirmDelete(List<File> files) {

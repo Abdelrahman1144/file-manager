@@ -2,6 +2,15 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 3.6 (versionCode 27)
+
+- فك ضغط ZIP وRAR داخل التطبيق وبدون إنترنت: اختار الأرشيف ثم «فك الضغط» ثم «هنا» أو «لمجلد جديد» (باسم الأرشيف). يعرض النسبة والحجم ويقدر تلغي. أي اسم فيه `..` أو مسار مطلق أو حرف درايف يُتخطى (حماية zip-slip)، والملفات الموجودة ما تُستبدل (يُضاف ` (1)`). يفحص المساحة قبل الفك.
+- RAR حتى النسخة 4 وعلى أندرويد 8.0 فأحدث (مكتبة junrar). RAR 5 والأرشيف المحمي بكلمة سر غير مدعومين وتظهر رسالة واضحة. ZIP يشتغل على كل الإصدارات.
+- مكتبات خارجية جديدة: junrar 7.5.5 وslf4j-api 1.7.36 (انظر THIRD_PARTY.md). ما زالت بدون صلاحية إنترنت.
+- Extract ZIP and RAR inside the app, offline: pick the archive, "Extract", then "Here" or "To a new folder" (named after the archive). Shows percent and size, and can be cancelled. Entry names with `..`, absolute paths or drive letters are skipped (zip-slip protection). Existing files are never overwritten (` (1)` is added). Free space is checked first.
+- RAR up to version 4, on Android 8.0 and newer (junrar library). RAR 5 and password-protected archives are not supported and a clear message is shown. ZIP works on all versions.
+- New third-party libraries: junrar 7.5.5 and slf4j-api 1.7.36 (see THIRD_PARTY.md). Still no INTERNET permission.
+
 ## 3.5 (versionCode 26)
 
 - كل نافذة حذف (شريط التحديد، محلل المساحة، المنظف، المكرر، الملفات الجديدة، تفريغ السلة، ونافذة الحذف النهائي الثانية) تعرض عدد العناصر والحجم الإجمالي. المجلدات تُحسب في الخلفية (النافذة تفتح فوراً بـ «جارٍ الحساب…»). الوحدات والأرقام حسب لغة التطبيق. عنصر واحد يعرض حجمه.
