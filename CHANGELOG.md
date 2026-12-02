@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 2.5 (versionCode 16)
+
+- صور APK المصغرة صار عليها شارة «APK» خضراء، فأيقونة التطبيق تظهر بوضوح إنها ملف تثبيت.
+
+- APK thumbnails now carry a small green APK badge, so the app's own icon is clearly an installer.
+
 ## 2.4 (versionCode 15)
 
 - قائمة Shizuku تعرض أخطاء واضحة (ممنوع الوصول، غير قابل للقراءة) وتعد العناصر اللي ما قدرت تقرأها بدل ما تعرض «فاضي» بصمت. وبعد قراءة ناجحة بدون أخطاء تكتب «المجلد فاضي فعلاً».
