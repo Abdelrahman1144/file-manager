@@ -2,6 +2,12 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 3.5 (versionCode 26)
+
+- كل نافذة حذف (شريط التحديد، محلل المساحة، المنظف، المكرر، الملفات الجديدة، تفريغ السلة، ونافذة الحذف النهائي الثانية) تعرض عدد العناصر والحجم الإجمالي. المجلدات تُحسب في الخلفية (النافذة تفتح فوراً بـ «جارٍ الحساب…»). الوحدات والأرقام حسب لغة التطبيق. عنصر واحد يعرض حجمه.
+- Every delete dialog (selection bar, Space analyzer, cleaner, duplicates, new files, bin purge, and the second permanent-delete dialog) shows the item count and the total size. Folders are measured in the background, so the dialog opens at once with "Calculating..." and never waits. Units and digits follow the app language. A single item shows its own size.
+- Space analyzer starts with nothing selected (it always did; the full selection seen in a screenshot came from Select all).
+
 ## 3.4 (versionCode 25)
 
 - لو «للسلة» فشلت ما يحصل حذف نهائي صامت: التطبيق يوقف ويطلب تأكيد ثاني للحذف النهائي.

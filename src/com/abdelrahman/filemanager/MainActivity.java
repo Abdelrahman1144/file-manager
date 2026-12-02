@@ -186,7 +186,7 @@ public class MainActivity extends Activity {
         sRow(c4, "clock", "تفريغ السلة تلقائياً", trashDaysName(), this::trashDaysDialog);
         sRow(c4, "trash", "فتح السلة", null, () -> showTrash());
         LinearLayout c5 = sCard(l, "عن التطبيق");
-        sRow(c5, "info", Lang.t("مدير الملفات 3.4"), Lang.t("بدون إنترنت. كل شي يشتغل على جهازك فقط."), null);
+        sRow(c5, "info", Lang.t("مدير الملفات 3.5"), Lang.t("بدون إنترنت. كل شي يشتغل على جهازك فقط."), null);
         c5.addView(sig());
         TextView gh = label("github.com/Abdelrahman1144", 13, ACC, false);
         gh.setPaintFlags(gh.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
@@ -390,6 +390,41 @@ public class MainActivity extends Activity {
         double v = b / 1024.0; String[] u = {"KB", "MB", "GB", "TB"}; int i = 0;
         while (v >= 1024 && i < 3) { v /= 1024; i++; }
         return String.format(Locale.US, v >= 100 ? "%.0f %s" : "%.1f %s", v, u[i]);
+    }
+    /** Size text in the current app language: Arabic digits and units on Arabic, MB/GB on English. */
+    static String fmtL(long b) {
+        if (Lang.EN) return fmt(b);
+        String[] u = {"بايت", "كيلوبايت", "ميجابايت", "جيجابايت", "تيرابايت"};
+        double v = b; int i = 0;
+        while (v >= 1024 && i < 4) { v /= 1024; i++; }
+        String n = i == 0 ? String.valueOf(b) : String.format(Locale.US, v >= 100 ? "%.0f" : "%.1f", v);
+        StringBuilder sb = new StringBuilder();
+        for (char c : n.toCharArray()) sb.append(c >= '0' && c <= '9' ? (char) ('٠' + (c - '0')) : c == '.' ? '٫' : c);
+        return sb + " " + u[i];
+    }
+    static long sizeOf(File f, java.util.concurrent.atomic.AtomicBoolean stop) {
+        if (stop.get()) return 0;
+        if (!f.isDirectory()) return f.length();
+        if (PathGuard.isLink(f)) return 0;
+        long t = 0; File[] fs = f.listFiles();
+        if (fs != null) for (File c : fs) { if (stop.get()) return t; t += sizeOf(c, stop); }
+        return t;
+    }
+    /** Shows the dialog at once with "calculating...", then fills in the count total in the background. The dialog never waits for it. */
+    void showWithSize(AlertDialog.Builder b, String base, List<File> files) {
+        final String lbl = files.size() == 1 ? Lang.t("الحجم: ") : Lang.t("الحجم الإجمالي: ");
+        b.setMessage(base + "\n\n" + lbl + Lang.t("جارٍ الحساب…"));
+        final AlertDialog d = b.create();
+        final java.util.concurrent.atomic.AtomicBoolean stop = new java.util.concurrent.atomic.AtomicBoolean(false);
+        d.setOnDismissListener(x -> stop.set(true));
+        d.show();
+        pool.execute(() -> {
+            long tot = 0; boolean skipped = false;
+            for (File f : files) { if (restricted(f)) { skipped = true; continue; } tot += sizeOf(f, stop); }
+            if (stop.get()) return;
+            final String txt = base + "\n\n" + lbl + fmtL(tot) + (skipped ? Lang.t(" (من غير عناصر Android/data)") : "");
+            runOnUiThread(() -> { if (d.isShowing()) d.setMessage(txt); });
+        });
     }
     String date(long t) { return DateFormat.getDateInstance(DateFormat.MEDIUM).format(new Date(t)); }
     static String ext(File f) {
@@ -993,7 +1028,7 @@ public class MainActivity extends Activity {
     }
 
     void about() {
-        dlg().setTitle(Lang.t("مدير الملفات 3.4"))
+        dlg().setTitle(Lang.t("مدير الملفات 3.5"))
             .setMessage(Lang.t("بدون صلاحية إنترنت وبدون خوادم محلية. كل شي يشتغل على جهازك فقط.\n\nShizuku اختياري للوصول إلى Android/data وAndroid/obb.") + "\n\n" + Lang.t("صنع بواسطة") + "\nAbdElrahman\ngithub.com/Abdelrahman1144")
             .setPositiveButton(Lang.t("تمام"), null).setNeutralButton(Lang.t("المظهر"), (d, w) -> themeDialog())
             .setNegativeButton(Lang.t("اللغة"), (d, w) -> langDialog()).show();
@@ -1911,15 +1946,17 @@ public class MainActivity extends Activity {
         for (File f : files) if (restricted(f)) anyRestricted = true;
         final boolean noTrash = anyRestricted;
         AlertDialog.Builder b = dlg().setTitle(Lang.t("حذف ") + files.size() + Lang.t(" عنصر؟"));
+        String base;
         if (noTrash) {
-            b.setMessage(Lang.t("عناصر Android/data تُحذف نهائياً."));
+            base = Lang.t("عناصر Android/data تُحذف نهائياً.");
             b.setPositiveButton(Lang.t("حذف نهائي"), (d, w) -> doDelete(files, true));
         } else {
-            b.setMessage(Lang.t("تنتقل لسلة المحذوفات وتقدر ترجعها. أو احذفها نهائياً."));
+            base = Lang.t("تنتقل لسلة المحذوفات وتقدر ترجعها. أو احذفها نهائياً.");
             b.setPositiveButton(Lang.t("للسلة"), (d, w) -> doDelete(files, false));
             b.setNeutralButton(Lang.t("حذف نهائي"), (d, w) -> doDelete(files, true));
         }
-        b.setNegativeButton(Lang.t("إلغاء"), null).show();
+        b.setNegativeButton(Lang.t("إلغاء"), null);
+        showWithSize(b, base, files);
     }
 
     void doDelete(List<File> files, boolean permanent) {
@@ -1934,10 +1971,9 @@ public class MainActivity extends Activity {
         }, () -> {
             sel.clear(); toast(fail[0] == 0 ? Lang.t("تم") : Lang.t("فشل ") + fail[0] + Lang.t(" عنصر"));
             if (!noBin.isEmpty()) {
-                dlg().setTitle(Lang.t("تعذر النقل للسلة لـ ") + noBin.size() + Lang.t(" عنصر"))
-                    .setMessage(Lang.t("ما اتحذفوا. تحب تحذفهم نهائياً؟ ما تقدر ترجعهم بعدها."))
+                showWithSize(dlg().setTitle(Lang.t("تعذر النقل للسلة لـ ") + noBin.size() + Lang.t(" عنصر"))
                     .setPositiveButton(Lang.t("حذف نهائي"), (d2, w2) -> doDelete(noBin, true))
-                    .setNegativeButton(Lang.t("إلغاء"), null).show();
+                    .setNegativeButton(Lang.t("إلغاء"), null), Lang.t("ما اتحذفوا. تحب تحذفهم نهائياً؟ ما تقدر ترجعهم بعدها."), noBin);
             }
             if (mode == 3) showDuplicatesOrCleanupAgain(); else showFiles();
             startScan();
@@ -2237,9 +2273,10 @@ public class MainActivity extends Activity {
     }
     void purge(List<File> files) {
         final int[] pf = {0};
-        dlg().setTitle(Lang.t("حذف نهائي لـ ") + files.size() + Lang.t(" عنصر؟")).setMessage(Lang.t("ما تقدر ترجعها بعدها."))
+        AlertDialog.Builder pb = dlg().setTitle(Lang.t("حذف نهائي لـ ") + files.size() + Lang.t(" عنصر؟"))
             .setPositiveButton(Lang.t("حذف نهائي"), (d, w) -> runBg(Lang.t("جارٍ الحذف…"), () -> { for (File f : files) { if (!delRec(f) && f.exists()) pf[0]++; } Map<String, String> m = trashMap(); saveTrash(m); }, () -> { sel.clear(); if (pf[0] > 0) toast(Lang.t("فشل حذف ") + pf[0] + Lang.t(" عنصر، بقوا في السلة")); showTrash(); }))
-            .setNegativeButton(Lang.t("إلغاء"), null).show();
+            .setNegativeButton(Lang.t("إلغاء"), null);
+        showWithSize(pb, Lang.t("ما تقدر ترجعها بعدها."), files);
     }
 
     // ---------- select lists: cleanup + duplicates ----------

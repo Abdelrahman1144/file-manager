@@ -102,7 +102,11 @@ final class Lang {
         M.put("ما اتحذفوا. تحب تحذفهم نهائياً؟ ما تقدر ترجعهم بعدها.", "Nothing was deleted. Delete them permanently? You cannot undo this.");
         M.put("فشل حذف ", "Failed to delete ");
         M.put(" عنصر، بقوا في السلة", " items, they stay in the bin");
-        M.put("مدير الملفات 3.4", "File Explorer 3.4");
+        M.put("الحجم: ", "Size: ");
+        M.put("الحجم الإجمالي: ", "Total size: ");
+        M.put("جارٍ الحساب…", "Calculating…");
+        M.put(" (من غير عناصر Android/data)", " (not counting Android/data items)");
+        M.put("مدير الملفات 3.5", "File Explorer 3.5");
         M.put("جارٍ تحديث الفحص", "Refreshing the scan");
         M.put("سلة المحذوفات • ", "Recycle bin • ");
         M.put("تعذر فتح المثبّت", "Could not open the installer");
