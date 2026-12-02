@@ -2,6 +2,16 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 1.9 (versionCode 10)
+
+- شاشة إعدادات كاملة بدل نافذة النص: بطاقات زجاجية للمظهر واللغة، الملفات (إظهار المخفي، السحب للرجوع)، التخزين والوصول (حالة Shizuku والدليل)، سلة المحذوفات (تفريغ تلقائي بعد أبداً أو 7 أو 30 أو 90 يوم وفتح السلة)، وحول التطبيق بالإصدار وملاحظة عدم وجود إنترنت والتوقيع.
+- التوقيع على سطرين: «صنع بواسطة» فوق «AbdElrahman». الخط من assets/name_font.ttf إن وُجد، وإلا خط سيريف مائل غامق بديل.
+- نافذة حول القديمة اتشالت.
+
+- New full-screen Settings screen with glass cards: appearance and language, files (show hidden, swipe back), storage and access (Shizuku status and guide), recycle bin (auto-empty after never, 7, 30 or 90 days, open the bin), and About with the version, the no-internet note and the signature.
+- The signature is stacked on two lines: Made by above AbdElrahman. It uses a custom font if assets/name_font.ttf exists, otherwise a bold italic serif fallback.
+- The old text-only About dialog is gone.
+
 ## 1.8 (versionCode 9)
 
 - قوائم Android/data وobb أسلس: أسماء التطبيقات وأيقوناتها تُحل مرة وحدة لكل قائمة في الخلفية وتتخزن، ما فيه نداء PackageManager على الواجهة، والصفوف يُعاد تدويرها. تأثير الضبابية RenderEffect انشال (التدرج الشعاعي شبهه وأخف على البطارية).
