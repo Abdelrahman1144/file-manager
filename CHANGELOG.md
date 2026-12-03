@@ -2,6 +2,11 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 4.0 (versionCode 31)
+
+- التطبيق بيظهر في «فتح بواسطة» وفي «مشاركة» لأي ملف. الملف الجاي من تطبيق تاني بيتحفظ في التنزيلات، والمضغوط ليه «فك الضغط» مباشرة. نسخة بالختم الموحد منشورة جنب النسخة العادية.
+- The app is listed in "Open with" and "Share to" for any file. A file from another app is saved to Downloads, and archives get "Extract" directly. A unified-key build is published next to the regular one.
+
 ## 3.9 (versionCode 30)
 
 - كارت PKG يعد ويعرض ملفات `.pkg` فقط (ألعاب PS4).

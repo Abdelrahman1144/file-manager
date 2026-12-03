@@ -17,6 +17,7 @@ File Explorer: an offline file manager for Android with an Arabic right-to-left 
 | | English | العربية |
 |---|---|---|
 | 📁 | Folder grid with breadcrumb, usage pill, sort and search | شبكة مجلدات مع مسار وشريط استخدام وترتيب وبحث |
+| 📲 | Appears in "Open with" and "Share to" from other apps (for example Google Drive); archives offer Extract directly | يظهر في «فتح بواسطة» و«مشاركة» من التطبيقات التانية (زي جوجل درايف)، والمضغوطات ليها فك الضغط مباشرة |
 | 🗂️ | Chrome-style tabs: each tab keeps its folder, scroll and selection | تبويبات مثل كروم: كل تبويب يحفظ مجلده ومكان التمرير والتحديد |
 | 🖼️ | Lazy previews: images, video frames with duration, audio cover art, PDF first page, DOCX/XLSX/PPTX/text, APK icons | معاينات تتحمل بالتدريج: صور، إطارات فيديو بالمدة، غلاف الصوت، أول صفحة PDF، مستندات Office ونصوص، أيقونات APK |
 | 🔍 | Detects the real type of files with no extension (WhatsApp documents) from their content | يعرف نوع الملفات بدون امتداد (مستندات واتساب) من محتواها |
@@ -101,6 +102,7 @@ Every build is on the [Releases page](https://github.com/Abdelrahman1144/file-ma
 | [v3.7](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.7) | 28 | `cddc02104187ef8d…` |
 | [v3.8](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.8) | 29 | `309350237e7b063c…` |
 | [v3.9](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.9) | 30 | `78c18eff331464cc…` |
+| [v4.0](https://github.com/Abdelrahman1144/file-manager/releases/tag/v4.0) | 31 | `83e94e477677993d…` |
 
 Full notes: [CHANGELOG.md](CHANGELOG.md) · [releases-notes/](releases-notes/)
 
