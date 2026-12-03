@@ -288,6 +288,95 @@ public class MainActivity extends Activity {
 
     @Override protected void onDestroy() { super.onDestroy(); }
 
+    // ---------- "Open with" / "Share to" entry ----------
+    Intent pendingIn;
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); pendingIn = i; if (hasAccess()) handleIncoming(); }
+    boolean incomingChecked;
+    void handleIncoming() {
+        Intent in = pendingIn;
+        if (in == null && !incomingChecked) { in = getIntent(); }
+        incomingChecked = true;
+        pendingIn = null;
+        if (in == null) return;
+        String act = in.getAction();
+        if (!Intent.ACTION_VIEW.equals(act) && !Intent.ACTION_SEND.equals(act) && !Intent.ACTION_SEND_MULTIPLE.equals(act)) return;
+        if ((in.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
+        final ArrayList<Uri> uris = new ArrayList<>();
+        if (Intent.ACTION_VIEW.equals(act)) { if (in.getData() != null) uris.add(in.getData()); }
+        else if (Intent.ACTION_SEND.equals(act)) { Uri u = in.getParcelableExtra(Intent.EXTRA_STREAM); if (u != null) uris.add(u); }
+        else { ArrayList<Uri> l = in.getParcelableArrayListExtra(Intent.EXTRA_STREAM); if (l != null) uris.addAll(l); }
+        in.setAction(null);
+        if (uris.isEmpty()) return;
+        incomingDialog(uris);
+    }
+    String uriName(Uri u) {
+        String n = null;
+        if ("file".equals(u.getScheme()) && u.getPath() != null) n = new File(u.getPath()).getName();
+        else {
+            try (android.database.Cursor c = getContentResolver().query(u, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                if (c != null && c.moveToFirst()) n = c.getString(0);
+            } catch (Throwable t) { }
+            if (n == null && u.getLastPathSegment() != null) n = u.getLastPathSegment();
+        }
+        if (n == null) n = "file";
+        n = n.replace('/', '_').replace('\\', '_').replace("\u0000", "");
+        while (n.startsWith(".")) n = n.substring(1);
+        if (n.isEmpty()) n = "file";
+        return n;
+    }
+    File uniqueFile(File dir, String name) {
+        File f = new File(dir, name);
+        if (!f.exists()) return f;
+        int dot = name.lastIndexOf('.');
+        String b = dot > 0 ? name.substring(0, dot) : name, e = dot > 0 ? name.substring(dot) : "";
+        for (int i = 1; i < 10000; i++) { f = new File(dir, b + " (" + i + ")" + e); if (!f.exists()) return f; }
+        return new File(dir, b + "_" + System.currentTimeMillis() + e);
+    }
+    void incomingDialog(ArrayList<Uri> uris) {
+        final String first = uriName(uris.get(0));
+        final boolean arch = uris.size() == 1 && Archives.isArchive(new File(first));
+        String title = uris.size() == 1 ? first : (uris.size() + Lang.t(" ملفات"));
+        AlertDialog.Builder b = dlg().setTitle(title).setMessage(Lang.t("الملف جاي من تطبيق آخر. هيتحفظ نسخة منه في مجلد التنزيلات."));
+        if (arch) b.setPositiveButton(Lang.t("فك الضغط"), (d, w) -> importUris(uris, 1));
+        else b.setPositiveButton(Lang.t("حفظ في التنزيلات"), (d, w) -> importUris(uris, 0));
+        if (arch) b.setNeutralButton(Lang.t("حفظ في التنزيلات"), (d, w) -> importUris(uris, 0));
+        b.setNegativeButton(Lang.t("إلغاء"), null).show();
+    }
+    /** action 0 = just save, 1 = save then open the extract dialog. */
+    void importUris(ArrayList<Uri> uris, int action) {
+        final File dir = new File(root, "Download");
+        dir.mkdirs();
+        final TextView tv = new TextView(this);
+        tv.setText(Lang.t("جاري النسخ…")); tv.setPadding(dp(24), dp(20), dp(24), dp(10));
+        final AlertDialog pd = dlg().setTitle(Lang.t("حفظ في التنزيلات")).setView(tv).setCancelable(false).create();
+        pd.show();
+        new Thread(() -> {
+            final ArrayList<File> out = new ArrayList<>();
+            String err = null;
+            for (Uri u : uris) {
+                File dst = uniqueFile(dir, uriName(u));
+                try (InputStream is = "file".equals(u.getScheme()) ? new FileInputStream(u.getPath()) : getContentResolver().openInputStream(u)) {
+                    if (is == null) { err = "x"; continue; }
+                    long av = new StatFs(dir.getPath()).getAvailableBytes();
+                    try { if (is.available() > 0 && is.available() > av - 8L * 1024 * 1024) { err = "space"; break; } } catch (Throwable t) { }
+                    try (OutputStream os = new FileOutputStream(dst)) {
+                        byte[] buf = new byte[256 * 1024]; int n;
+                        while ((n = is.read(buf)) > 0) os.write(buf, 0, n);
+                    }
+                    out.add(dst);
+                } catch (Throwable t) { dst.delete(); err = "x"; }
+            }
+            final String fe = err;
+            runOnUiThread(() -> {
+                try { pd.dismiss(); } catch (Throwable t) { }
+                if (out.isEmpty()) { toast(Lang.t(fe != null && fe.equals("space") ? "المساحة الفاضية مش كفاية" : "تعذر قراءة الملف")); return; }
+                startScan();
+                if (action == 1 && out.size() == 1) extractDialog(out.get(0));
+                else toast(Lang.t("اتحفظ في التنزيلات"));
+            });
+        }).start();
+    }
+
 
     @Override protected void onResume() {
         super.onResume();
@@ -295,6 +384,7 @@ public class MainActivity extends Activity {
         if (!hasAccess()) { showPermission(); return; }
         purgeOldTrash();
         if (mode == 0 || content.getChildCount() == 0 || permScreen) { permScreen = false; mode = 0; showHome(); startScan(); }
+        handleIncoming();
     }
     boolean permScreen;
 
