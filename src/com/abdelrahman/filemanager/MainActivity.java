@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
+ * Ownership marker: ABDO-OWN-file-manager-2026
+ * Copying, modification or redistribution without the owner's personal
+ * permission, marked with the ownership marker above, is not permitted.
+ */
 package com.abdelrahman.filemanager;
 
 import android.graphics.Paint;
@@ -43,6 +49,10 @@ import java.text.DateFormat;
 import java.util.*;
 
 public class MainActivity extends Activity {
+
+    /** Ownership marker: ABDO-OWN-file-manager-2026 */
+    public static final String OWNER_MARK = "ABDO-OWN-file-manager-2026";
+
     static final int P = 0xFF6D28D9, PD = 0xFF4C1D95, PL = 0xFFEDE9FE, BG = 0xFFF5F3FF;
     static final int RED = 0xFFDC2626;
     static int ACP = 0xFF6D28D9, TXT = 0xFF1F1B2E, SUB = 0xFF6B6485, ACC = 0xFF4C1D95, PLc = 0xFFEDE9FE, GL = 0xB8FFFFFF, GLS = 0xCCFFFFFF,

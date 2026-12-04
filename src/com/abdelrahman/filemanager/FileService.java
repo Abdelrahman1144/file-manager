@@ -1,9 +1,19 @@
+/*
+ * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
+ * Ownership marker: ABDO-OWN-file-manager-2026
+ * Copying, modification or redistribution without the owner's personal
+ * permission, marked with the ownership marker above, is not permitted.
+ */
 package com.abdelrahman.filemanager;
 
 import java.io.*;
 
 /** Runs in a separate process started by Shizuku (shell user). Plain java.io file operations, no network. */
 public class FileService extends IFileService.Stub {
+
+    /** Ownership marker: ABDO-OWN-file-manager-2026 */
+    public static final String OWNER_MARK = "ABDO-OWN-file-manager-2026";
+
     public FileService() { }
     public FileService(android.content.Context c) { }
 

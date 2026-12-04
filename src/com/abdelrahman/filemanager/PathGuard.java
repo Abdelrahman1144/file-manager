@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
+ * Ownership marker: ABDO-OWN-file-manager-2026
+ * Copying, modification or redistribution without the owner's personal
+ * permission, marked with the ownership marker above, is not permitted.
+ */
 package com.abdelrahman.filemanager;
 
 import java.io.File;
@@ -5,6 +11,10 @@ import java.io.IOException;
 
 /** Safety checks for recursive deletes. Used by the app and by the Shizuku service. Pure Java, no Android classes. */
 final class PathGuard {
+
+    /** Ownership marker: ABDO-OWN-file-manager-2026 */
+    public static final String OWNER_MARK = "ABDO-OWN-file-manager-2026";
+
     static final int MAX_ENTRIES = 500000, MAX_DEPTH = 64;
     private PathGuard() {}
 
