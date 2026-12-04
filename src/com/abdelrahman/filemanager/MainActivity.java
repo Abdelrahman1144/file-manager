@@ -1,9 +1,3 @@
-/*
- * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
- * Ownership marker: ABDO-OWN-file-manager-2026
- * Copying, modification or redistribution without the owner's personal
- * permission, marked with the ownership marker above, is not permitted.
- */
 package com.abdelrahman.filemanager;
 
 import android.graphics.Paint;
@@ -49,10 +43,6 @@ import java.text.DateFormat;
 import java.util.*;
 
 public class MainActivity extends Activity {
-
-    /** Ownership marker: ABDO-OWN-file-manager-2026 */
-    public static final String OWNER_MARK = "ABDO-OWN-file-manager-2026";
-
     static final int P = 0xFF6D28D9, PD = 0xFF4C1D95, PL = 0xFFEDE9FE, BG = 0xFFF5F3FF;
     static final int RED = 0xFFDC2626;
     static int ACP = 0xFF6D28D9, TXT = 0xFF1F1B2E, SUB = 0xFF6B6485, ACC = 0xFF4C1D95, PLc = 0xFFEDE9FE, GL = 0xB8FFFFFF, GLS = 0xCCFFFFFF,
@@ -342,23 +332,36 @@ public class MainActivity extends Activity {
         for (int i = 1; i < 10000; i++) { f = new File(dir, b + " (" + i + ")" + e); if (!f.exists()) return f; }
         return new File(dir, b + "_" + System.currentTimeMillis() + e);
     }
-    void incomingDialog(ArrayList<Uri> uris) {
-        final String first = uriName(uris.get(0));
-        final boolean arch = uris.size() == 1 && Archives.isArchive(new File(first));
-        String title = uris.size() == 1 ? first : (uris.size() + Lang.t(" ملفات"));
-        AlertDialog.Builder b = dlg().setTitle(title).setMessage(Lang.t("الملف جاي من تطبيق آخر. هيتحفظ نسخة منه في مجلد التنزيلات."));
-        if (arch) b.setPositiveButton(Lang.t("فك الضغط"), (d, w) -> importUris(uris, 1));
-        else b.setPositiveButton(Lang.t("حفظ في التنزيلات"), (d, w) -> importUris(uris, 0));
-        if (arch) b.setNeutralButton(Lang.t("حفظ في التنزيلات"), (d, w) -> importUris(uris, 0));
-        b.setNegativeButton(Lang.t("إلغاء"), null).show();
+    /** Try to find the real file behind a Uri so it can be opened in place, without a copy. */
+    File realFile(Uri u) {
+        try {
+            if ("file".equals(u.getScheme()) && u.getPath() != null) { File f = new File(u.getPath()); return f.isFile() && f.canRead() ? f : null; }
+            if (!"content".equals(u.getScheme())) return null;
+            if ("com.android.externalstorage.documents".equals(u.getAuthority())) {
+                String id = android.provider.DocumentsContract.getDocumentId(u);
+                int c = id.indexOf(':');
+                if (c > 0 && id.substring(0, c).equalsIgnoreCase("primary")) { File f = new File(root, id.substring(c + 1)); if (f.isFile() && f.canRead()) return f; }
+                return null;
+            }
+            if (u.getAuthority() != null && u.getAuthority().startsWith("media")) {
+                try (android.database.Cursor c = getContentResolver().query(u, new String[]{"_data"}, null, null, null)) {
+                    if (c != null && c.moveToFirst() && c.getString(0) != null) { File f = new File(c.getString(0)); if (f.isFile() && f.canRead()) return f; }
+                }
+            }
+        } catch (Throwable t) { }
+        return null;
     }
-    /** action 0 = just save, 1 = save then open the extract dialog. */
-    void importUris(ArrayList<Uri> uris, int action) {
+    void incomingDialog(ArrayList<Uri> uris) {
+        if (uris.size() == 1) { File r = realFile(uris.get(0)); if (r != null && !restricted(r)) { incomingActions(r, false); return; } }
+        importUris(uris);
+    }
+    /** Copies the shared streams into Download, then shows actions for the file. */
+    void importUris(ArrayList<Uri> uris) {
         final File dir = new File(root, "Download");
         dir.mkdirs();
         final TextView tv = new TextView(this);
         tv.setText(Lang.t("جاري النسخ…")); tv.setPadding(dp(24), dp(20), dp(24), dp(10));
-        final AlertDialog pd = dlg().setTitle(Lang.t("حفظ في التنزيلات")).setView(tv).setCancelable(false).create();
+        final AlertDialog pd = dlg().setTitle(uris.size() == 1 ? uriName(uris.get(0)) : (uris.size() + Lang.t(" ملفات"))).setView(tv).setCancelable(false).create();
         pd.show();
         new Thread(() -> {
             final ArrayList<File> out = new ArrayList<>();
@@ -381,12 +384,59 @@ public class MainActivity extends Activity {
                 try { pd.dismiss(); } catch (Throwable t) { }
                 if (out.isEmpty()) { toast(Lang.t(fe != null && fe.equals("space") ? "المساحة الفاضية مش كفاية" : "تعذر قراءة الملف")); return; }
                 startScan();
-                if (action == 1 && out.size() == 1) extractDialog(out.get(0));
-                else toast(Lang.t("اتحفظ في التنزيلات"));
+                if (out.size() == 1) incomingActions(out.get(0), true);
+                else { curDir = dir; mode = 1; sel.clear(); query = ""; showFiles(); toast(Lang.t("اتحفظت في التنزيلات")); }
             });
         }).start();
     }
-
+    void incomingActions(File f, boolean copied) {
+        final boolean arch = Archives.isArchive(f);
+        final ArrayList<String> names = new ArrayList<>(); final ArrayList<Runnable> acts = new ArrayList<>();
+        names.add(arch ? Lang.t("فك الضغط") : Lang.t("عرض")); acts.add(() -> { if (arch) extractDialog(f); else viewFile(f); });
+        if (arch) { names.add(Lang.t("فتح بتطبيق آخر")); acts.add(() -> openExternal(f)); }
+        else { names.add(Lang.t("فتح بتطبيق آخر")); acts.add(() -> openExternal(f)); }
+        names.add(Lang.t("عرض في المجلد")); acts.add(() -> { curDir = f.getParentFile(); mode = 1; sel.clear(); query = ""; showFiles(); });
+        names.add(Lang.t("معلومات")); acts.add(() -> showInfo(f));
+        String msg = typeName(f) + "  \u2022  " + fmtL(f.length()) + (copied ? "\n" + Lang.t("اتحفظت نسخة في التنزيلات") : "\n" + f.getParent());
+        dlg().setTitle(f.getName()).setMessage(msg)
+            .setItems(names.toArray(new String[0]), (d, i) -> acts.get(i).run())
+            .setNegativeButton(Lang.t("إلغاء"), null).show();
+    }
+    static final String TEXT_EXT = " txt log md json xml csv tsv ini cfg conf properties yml yaml html htm css js java kt gradle sh py c h cpp srt vtt gpx kml ";
+    void viewFile(File f) {
+        String e = ext(f);
+        try {
+            if (inCat(new Item(f), "images") && !e.equals("heic")) {
+                BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true;
+                BitmapFactory.decodeFile(f.getPath(), o);
+                int ss = 1; while (o.outWidth / ss > 2048 || o.outHeight / ss > 2048) ss *= 2;
+                o = new BitmapFactory.Options(); o.inSampleSize = ss;
+                Bitmap bm = BitmapFactory.decodeFile(f.getPath(), o);
+                if (bm != null) {
+                    ImageView iv = new ImageView(this); iv.setImageBitmap(bm); iv.setAdjustViewBounds(true); iv.setPadding(dp(8), dp(8), dp(8), dp(8));
+                    dlg().setTitle(f.getName()).setView(iv).setPositiveButton(Lang.t("تمام"), null).show();
+                    return;
+                }
+            }
+            if (f.length() <= 2L * 1024 * 1024) {
+                byte[] data = new byte[(int) f.length()];
+                try (FileInputStream is = new FileInputStream(f)) { int n = 0, r; while (n < data.length && (r = is.read(data, n, data.length - n)) > 0) n += r; }
+                boolean text = TEXT_EXT.contains(" " + e + " ");
+                if (!text) { text = data.length > 0; for (int i = 0; i < Math.min(4096, data.length); i++) if (data[i] == 0) { text = false; break; } }
+                if (text) {
+                    TextView t = new TextView(this);
+                    t.setText(new String(data, java.nio.charset.StandardCharsets.UTF_8));
+                    t.setTypeface(Typeface.MONOSPACE); t.setTextSize(12); t.setTextIsSelectable(true);
+                    t.setPadding(dp(16), dp(8), dp(16), dp(8));
+                    ScrollView sv = new ScrollView(this); sv.addView(t);
+                    dlg().setTitle(f.getName()).setView(sv).setPositiveButton(Lang.t("تمام"), null).show();
+                    return;
+                }
+            }
+        } catch (Throwable t) { }
+        if (inCat(new Item(f), "images") || inCat(new Item(f), "videos") || inCat(new Item(f), "audio") || e.equals("pdf") || inCat(new Item(f), "docs")) openExternal(f);
+        else showInfo(f);
+    }
 
     @Override protected void onResume() {
         super.onResume();
@@ -1594,8 +1644,39 @@ public class MainActivity extends Activity {
     }
 
     TextView statusTv;
+    TextView crumbPct;
+    Runnable refreshDone;
+
+    /** Pull-to-refresh: re-read the folder that is open right now (never jumps to the root). */
+    void reloadFolder(final Runnable done) {
+        if (fa == null) { if (done != null) done.run(); return; }
+        refreshDone = done;
+        final List<Item> fresh = loadItems();
+        if (mode == 1 && restricted(curDir)) return; // loadRestrictedAsync finishes the refresh
+        applyReload(fresh);
+        finishRefresh();
+    }
+    void applyReload(List<Item> fresh) {
+        if (fa == null) return;
+        fa.src = fresh;
+        fa.refilter();
+        prefetchApps(fresh);
+        if (!sel.isEmpty()) {
+            Set<String> keep = new HashSet<>();
+            for (Item i : fresh) keep.add(i.f.getPath());
+            sel.retainAll(keep);
+        }
+        if (crumbPct != null) crumbPct.setText(usedPct() + Lang.t("% مستخدم"));
+        updateBars();
+    }
+    void finishRefresh() {
+        Runnable r = refreshDone;
+        refreshDone = null;
+        if (r != null) r.run();
+    }
+
     void loadRestrictedAsync(File d) {
-        if (!Sh.granted()) { setStatus(Sh.status(this) + Lang.t(". فعّله من القائمة ثم ارجع"), true); return; }
+        if (!Sh.granted()) { setStatus(Sh.status(this) + Lang.t(". فعّله من القائمة ثم ارجع"), true); finishRefresh(); return; }
         setStatus(Lang.t("جارٍ التحميل عبر Shizuku…"), false);
         Sh.connect(this);
         new Thread(() -> {
@@ -1608,6 +1689,7 @@ public class MainActivity extends Activity {
             final int badF = bad + (l == null ? 0 : Sh.badLines);
             final String err = l == null ? Sh.status(this) + " | " + Sh.lastErr : null;
             runOnUiThread(() -> {
+                finishRefresh();
                 if (mode != 1 || !d.equals(curDir) || fa == null) return;
                 if (err != null) { setStatus(Lang.t("تعذر فتح المجلد: ") + err, true); return; }
                 fa.src = items; fa.refilter(); prefetchApps(items);
@@ -1652,6 +1734,7 @@ public class MainActivity extends Activity {
         TextView pc = label(usedPct() + Lang.t("% مستخدم"), 12, PILLTX, true);
         pc.setPadding(dp(10), dp(5), dp(10), dp(5));
         pc.setBackground(round(PILLBG, 8));
+        crumbPct = pc;
         wrap.addView(pc);
         return wrap;
     }
@@ -1825,12 +1908,15 @@ public class MainActivity extends Activity {
             else openFile(it.f);
         });
         lv.setOnItemLongClickListener((p, v, i, id) -> { toggle(fa.shown.get(i).f.getPath()); return true; });
-        FrameLayout lw = new FrameLayout(this);
+        PullRefresh lw = new PullRefresh(this, ACP, GL, GLS);
+        lw.setList(lv);
         lw.addView(lv, new FrameLayout.LayoutParams(-1, -1));
         TextView emptyTv = label(Lang.t("ما فيه ملفات هنا ✨"), 15, SUB, false);
         emptyTv.setGravity(Gravity.CENTER);
         lw.addView(emptyTv, new FrameLayout.LayoutParams(-1, -1));
         lv.setEmptyView(emptyTv);
+        final PullRefresh pull = lw;
+        pull.setListener(done -> reloadFolder(done));
         page.addView(lw, new LinearLayout.LayoutParams(-1, 0, 1));
 
         selBar = col();
@@ -1856,12 +1942,12 @@ public class MainActivity extends Activity {
             acts.add(new Object[]{"move", Lang.t("نقل"), 0, (View.OnClickListener) v -> setClip(true)});
             acts.add(new Object[]{"trash", Lang.t("حذف"), 1, (View.OnClickListener) v -> confirmDelete(selFiles())});
             acts.add(new Object[]{"share", Lang.t("مشاركة"), 0, (View.OnClickListener) v -> share(selFiles())});
+            if (sel.size() == 1) acts.add(new Object[]{"info", Lang.t("معلومات"), 0, (View.OnClickListener) v -> showInfo(selFiles().get(0))});
             acts.add(new Object[]{"folderplus", Lang.t("ضغط"), 0, (View.OnClickListener) v -> compressDialog(selFiles())});
             if (sel.size() == 1) {
                 File one = selFiles().get(0);
                 if (Archives.isArchive(one)) acts.add(new Object[]{"archive", Lang.t("فك الضغط"), 0, (View.OnClickListener) v -> extractDialog(one)});
                 acts.add(new Object[]{"rename", Lang.t("تسمية"), 0, (View.OnClickListener) v -> rename(one)});
-                if (!restricted(one) && !one.isDirectory()) acts.add(new Object[]{"info", Lang.t("معلومات"), 0, (View.OnClickListener) v -> showInfo(one)});
                 if (one.isDirectory() && !restricted(one)) acts.add(new Object[]{"eyeoff", Lang.t("إخفاء"), 0, (View.OnClickListener) v -> { Set<String> h = hiddenSet(); h.add(one.getPath()); prefs().edit().putStringSet("hide", h).apply(); sel.clear(); toast(Lang.t("أُخفي. تقدر تظهره من الأدوات ← قائمة الإخفاء")); showFiles(); startScan(); }});
                 if (one.isDirectory() && mode == 1) acts.add(new Object[]{"newtab", Lang.t("تبويب"), 0, (View.OnClickListener) v -> { sel.clear(); newTab(one); }});
                 if (one.isDirectory() || restricted(one)) acts.add(new Object[]{"star", Lang.t("مفضلة"), 0, (View.OnClickListener) v -> { List<File> bm = bookmarks(); if (!bm.contains(one)) bm.add(one); saveBookmarks(bm); toast(Lang.t("أُضيف للمفضلة")); }});
@@ -1927,12 +2013,83 @@ public class MainActivity extends Activity {
     }
     List<File> selFiles() { List<File> l = new ArrayList<>(); for (String s : sel) l.add(new File(s)); return l; }
 
-    void showInfo(File f) {
-        final String[] out = {""};
-        final long sz = f.length(), mt = f.lastModified();
-        final String tn = typeName(f);
-        runBg(Lang.t("جارٍ القراءة…"), () -> out[0] = Thumbs.info(this, f, sz, mt, tn), () ->
-            dlg().setTitle(Lang.t("معلومات")).setMessage(out[0]).setPositiveButton(Lang.t("تمام"), null).show());
+    void showInfo(final File f) {
+        Item it = null;
+        if (fa != null) for (Item i : fa.src) if (i.f.getPath().equals(f.getPath())) { it = i; break; }
+        final Item hit = it;
+        final boolean shell = hit != null && hit.shell;
+        final boolean isDir = hit != null ? hit.dir : f.isDirectory();
+        final long sz = shell ? hit.size : (isDir ? 0 : f.length());
+        final long mt = shell ? hit.mtime : f.lastModified();
+        final String tn = isDir ? Lang.t("مجلد") : typeName(f);
+        final List<String[]> rows = new ArrayList<>();
+        final String[] err = new String[1];
+        runBg(Lang.t("جارٍ القراءة…"), () -> {
+            try { rows.addAll(Thumbs.details(this, f, tn, isDir, sz, mt, shell)); }
+            catch (Throwable t) { err[0] = String.valueOf(t); }
+        }, () -> showDetails(f, tn, isDir, rows, err[0]));
+    }
+
+    /** Details sheet: name, type, size, dates, where it came from and the full path. */
+    void showDetails(final File f, String tn, boolean isDir, List<String[]> rows, String err) {
+        LinearLayout box = col();
+        box.setLayoutDirection(Lang.EN ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
+        box.setPadding(dp(2), dp(2), dp(2), dp(2));
+
+        LinearLayout head = rowL();
+        head.setPadding(0, 0, 0, dp(4));
+        View ic = isDir ? new Icons.FolderIcon(this, folderGlyph(f.getName()), folderLetter(f.getName()))
+                        : new Icons.FileIcon(this, ext(f));
+        head.addView(ic, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        LinearLayout ht = col();
+        TextView nm = label(f.getName(), 15, TXT, true);
+        TextView tp = label(tn, 11, SUB, false);
+        ht.addView(nm); ht.addView(tp);
+        LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(0, -2, 1);
+        hl.setMargins(dp(10), 0, 0, 0);
+        head.addView(ht, hl);
+        box.addView(head, new LinearLayout.LayoutParams(-1, -2));
+
+        if (err != null) box.addView(label(Lang.t("تعذر قراءة بعض التفاصيل: ") + err, 11, RED, false));
+        for (int i = 0; i < rows.size(); i++) {
+            String[] r = rows.get(i);
+            LinearLayout line = col();
+            line.setPadding(0, dp(7), 0, dp(7));
+            line.addView(label(r[0], 11, SUB, false));
+            TextView v = label(r[1], 13, TXT, false);
+            v.setTextIsSelectable(true);
+            line.addView(v);
+            box.addView(line, new LinearLayout.LayoutParams(-1, -2));
+            if (i < rows.size() - 1) {
+                View dv = new View(this);
+                dv.setBackgroundColor(DARK ? 0x22FFFFFF : 0x11000000);
+                box.addView(dv, new LinearLayout.LayoutParams(-1, 1));
+            }
+        }
+
+        ScrollView sv = new ScrollView(this);
+        sv.addView(box);
+        final AlertDialog d = dlg()
+            .setTitle(Lang.t("معلومات"))
+            .setView(sv)
+            .setPositiveButton(Lang.t("تمام"), null)
+            .setNeutralButton(Lang.t("نسخ التفاصيل"), (x, w) -> {
+                StringBuilder sb = new StringBuilder();
+                for (String[] r : rows) sb.append(r[0]).append(": ").append(r[1]).append("\n");
+                android.content.ClipboardManager cb = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (cb != null) cb.setPrimaryClip(ClipData.newPlainText("info", sb.toString()));
+                toast(Lang.t("اتنسخت التفاصيل"));
+            })
+            .create();
+        d.show();
+        sv.post(() -> {
+            int max = (int) (getResources().getDisplayMetrics().heightPixels * 0.58f);
+            if (sv.getHeight() > max) {
+                ViewGroup.LayoutParams lp = sv.getLayoutParams();
+                lp.height = max;
+                sv.setLayoutParams(lp);
+            }
+        });
     }
     String typeName(File f) {
         String e = ext(f);

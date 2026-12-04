@@ -277,6 +277,10 @@ final class Lang {
         M.put("النوع", "Type");
         M.put("إنشاء", "Create");
         M.put("إلغاء", "Cancel");
+        M.put("اتحفظت في التنزيلات", "Saved to Downloads");
+        M.put("اتحفظت نسخة في التنزيلات", "A copy was saved in Downloads");
+        M.put("عرض في المجلد", "Show in folder");
+        M.put("عرض", "View");
         M.put("الملف جاي من تطبيق آخر. هيتحفظ نسخة منه في مجلد التنزيلات.", "This file comes from another app. A copy will be saved in the Downloads folder.");
         M.put("حفظ في التنزيلات", "Save to Downloads");
         M.put(" ملفات", " files");

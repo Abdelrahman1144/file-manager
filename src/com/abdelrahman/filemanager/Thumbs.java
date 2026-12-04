@@ -352,6 +352,160 @@ class Thumbs {
     }
     static String cut(String s) { return s.length() > 120 ? s.substring(0, 120) + "…" : s; }
 
+    // ---------- details sheet ----------
+    static String when(long ms) {
+        if (ms <= 0) return Lang.t("غير معروف");
+        return new java.text.SimpleDateFormat("yyyy/MM/dd  HH:mm", Locale.US).format(new Date(ms));
+    }
+
+    static String created(File f) {
+        if (android.os.Build.VERSION.SDK_INT < 26) return null;
+        try {
+            java.nio.file.attribute.BasicFileAttributes a = java.nio.file.Files.readAttributes(
+                    f.toPath(), java.nio.file.attribute.BasicFileAttributes.class);
+            long t = a.creationTime().toMillis();
+            return t > 0 ? when(t) : null;
+        } catch (Throwable t) { return null; }
+    }
+
+    /** {items, bytes, truncated} with a hard cap so a huge tree cannot hang the sheet. */
+    static long[] dirStats(File d) {
+        long n = 0, b = 0, t0 = System.currentTimeMillis();
+        boolean cut = false;
+        ArrayDeque<File> q = new ArrayDeque<>();
+        q.add(d);
+        while (!q.isEmpty()) {
+            File cur = q.poll();
+            File[] fs = cur.listFiles();
+            if (fs != null) for (File x : fs) {
+                if (x.isDirectory()) q.add(x);
+                else { n++; b += x.length(); }
+                if (n >= 20000) { cut = true; break; }
+            }
+            if (cut || System.currentTimeMillis() - t0 > 1500) break;
+        }
+        return new long[]{n, b, cut ? 1 : 0};
+    }
+
+    static String sha256(File f) {
+        InputStream in = null;
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            in = new BufferedInputStream(new FileInputStream(f), 1 << 16);
+            byte[] buf = new byte[1 << 16];
+            int r;
+            while ((r = in.read(buf)) > 0) md.update(buf, 0, r);
+            StringBuilder sb = new StringBuilder();
+            for (byte x : md.digest()) sb.append(String.format(Locale.US, "%02x", x));
+            return sb.toString();
+        } catch (Throwable t) { return null; }
+        finally { try { if (in != null) in.close(); } catch (Throwable t) { } }
+    }
+
+    /** When Android indexed the file (close to when it was downloaded) and which app put it there. */
+    static void sourceRows(Context c, File f, List<String[]> rows) {
+        long added = 0;
+        String owner = null, ref = null;
+        android.database.Cursor cu = null;
+        try {
+            List<String> proj = new ArrayList<>();
+            proj.add(MediaStore.MediaColumns._ID);
+            proj.add(MediaStore.MediaColumns.DATE_ADDED);
+            if (android.os.Build.VERSION.SDK_INT >= 29) proj.add("owner_package_name");
+            if (android.os.Build.VERSION.SDK_INT >= 30) proj.add("referer_uri");
+            cu = c.getContentResolver().query(MediaStore.Files.getContentUri("external"),
+                    proj.toArray(new String[0]), MediaStore.MediaColumns.DATA + "=?",
+                    new String[]{f.getPath()}, null);
+            if (cu != null && cu.moveToFirst()) {
+                int ia = cu.getColumnIndex(MediaStore.MediaColumns.DATE_ADDED);
+                if (ia >= 0 && !cu.isNull(ia)) added = cu.getLong(ia) * 1000L;
+                int io = cu.getColumnIndex("owner_package_name");
+                if (io >= 0 && !cu.isNull(io)) owner = cu.getString(io);
+                int ir = cu.getColumnIndex("referer_uri");
+                if (ir >= 0 && !cu.isNull(ir)) ref = cu.getString(ir);
+            }
+        } catch (Throwable t) { }
+        finally { if (cu != null) try { cu.close(); } catch (Throwable t) { } }
+
+        if (added > 0) rows.add(new String[]{Lang.t("نزل / اتضاف للمكتبة"), when(added)});
+        if (owner != null && !owner.isEmpty()) {
+            String label = owner;
+            try {
+                android.content.pm.ApplicationInfo ai = c.getPackageManager().getApplicationInfo(owner, 0);
+                label = c.getPackageManager().getApplicationLabel(ai) + "  (" + owner + ")";
+            } catch (Throwable t) { }
+            rows.add(new String[]{Lang.t("المصدر (التطبيق)"), label});
+        }
+        if (ref != null && !ref.isEmpty()) rows.add(new String[]{Lang.t("رابط المصدر"), ref});
+        if (added == 0 && (owner == null || owner.isEmpty()))
+            rows.add(new String[]{Lang.t("المصدر"), Lang.t("أندرويد مش مسجّل مصدر للملف ده، فمفيش تطبيق أو رابط معروف")});
+    }
+
+    static void extraRows(Context c, File f, String e, List<String[]> rows) {
+        try {
+            if (e.equals("pdf")) {
+                ParcelFileDescriptor fd = ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY);
+                try { PdfRenderer r = new PdfRenderer(fd); rows.add(new String[]{Lang.t("الصفحات"), String.valueOf(r.getPageCount())}); r.close(); } finally { fd.close(); }
+            } else if (" jpg jpeg png gif webp bmp heic ".contains(" " + e + " ")) {
+                BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true;
+                BitmapFactory.decodeFile(f.getPath(), o);
+                if (o.outWidth > 0) rows.add(new String[]{Lang.t("الأبعاد"), o.outWidth + " × " + o.outHeight});
+            } else if (" mp4 mkv avi mov 3gp webm m4v ts mp3 m4a wav ogg flac aac opus amr ".contains(" " + e + " ")) {
+                MediaMetadataRetriever r = new MediaMetadataRetriever();
+                try {
+                    r.setDataSource(f.getPath());
+                    String d = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+                    if (d != null) rows.add(new String[]{Lang.t("المدة"), dur(Long.parseLong(d))});
+                    String w = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH), h = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT);
+                    if (w != null && h != null) rows.add(new String[]{Lang.t("الدقة"), w + " × " + h});
+                    String ti = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE), ar = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST);
+                    if (ti != null && !ti.isEmpty()) rows.add(new String[]{Lang.t("العنوان"), ti});
+                    if (ar != null && !ar.isEmpty()) rows.add(new String[]{Lang.t("الفنان"), ar});
+                } finally { try { r.release(); } catch (Throwable t) { } }
+            } else if (e.equals("apk")) {
+                PackageInfo pi = c.getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
+                if (pi != null) {
+                    pi.applicationInfo.sourceDir = f.getPath(); pi.applicationInfo.publicSourceDir = f.getPath();
+                    rows.add(new String[]{Lang.t("التطبيق"), String.valueOf(pi.applicationInfo.loadLabel(c.getPackageManager()))});
+                    rows.add(new String[]{Lang.t("الحزمة"), pi.packageName});
+                    rows.add(new String[]{Lang.t("إصدار التطبيق"), String.valueOf(pi.versionName)});
+                }
+            }
+        } catch (Throwable t) { }
+    }
+
+    /**
+     * Label/value rows for the details sheet. Works for every file type; the type extras and the
+     * MediaStore source are best effort and are simply left out when Android does not know them.
+     */
+    static List<String[]> details(Context c, File f, String typeName, boolean isDir, long size, long mtime, boolean shell) {
+        List<String[]> rows = new ArrayList<>();
+        String e = Main2.ext(f);
+        rows.add(new String[]{Lang.t("الاسم"), f.getName()});
+        rows.add(new String[]{Lang.t("النوع"), typeName});
+        if (isDir) {
+            long[] st = dirStats(f);
+            rows.add(new String[]{Lang.t("الحجم الكلي"), MainActivity.fmtL(st[1]) + "  ·  " + st[1] + Lang.t(" بايت")});
+            rows.add(new String[]{Lang.t("عدد العناصر"), st[0] + (st[2] == 1 ? Lang.t("  (العدّ وقف عند 20 ألف)") : "")});
+        } else {
+            rows.add(new String[]{Lang.t("الحجم"), MainActivity.fmtL(size) + "  ·  " + size + Lang.t(" بايت")});
+        }
+        rows.add(new String[]{Lang.t("آخر تعديل"), when(mtime)});
+        if (!shell) {
+            String cr = created(f);
+            if (cr != null) rows.add(new String[]{Lang.t("تاريخ الإنشاء"), cr});
+            if (!isDir) sourceRows(c, f, rows);
+        }
+        rows.add(new String[]{Lang.t("المسار"), f.getPath()});
+        if (shell) rows.add(new String[]{Lang.t("ملاحظة"), Lang.t("الملف جوه مجلد محمي، فالمعلومات مقروءة من قايمة Shizuku")});
+        if (!isDir && !shell) extraRows(c, f, e, rows);
+        if (!isDir && !shell && size > 0 && size <= 256L * 1024 * 1024) {
+            String h = sha256(f);
+            if (h != null) rows.add(new String[]{Lang.t("بصمة SHA-256"), h});
+        }
+        return rows;
+    }
+
     // ----- Shizuku-only files: bytes come through a ParcelFileDescriptor opened by the shell service -----
     static Bitmap makeShell(android.app.Activity a, File f, String e, int px, long size) {
         try {

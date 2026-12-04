@@ -1,9 +1,3 @@
-/*
- * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
- * Ownership marker: ABDO-OWN-file-manager-2026
- * Copying, modification or redistribution without the owner's personal
- * permission, marked with the ownership marker above, is not permitted.
- */
 package com.abdelrahman.filemanager;
 
 import java.io.*;
@@ -14,10 +8,6 @@ import java.util.zip.*;
 
 /** Offline ZIP and RAR (up to RAR 4.x) extraction. Every entry name is checked so nothing can be written outside the target folder (zip-slip). */
 final class Archives {
-
-    /** Ownership marker: ABDO-OWN-file-manager-2026 */
-    public static final String OWNER_MARK = "ABDO-OWN-file-manager-2026";
-
     interface Progress { void on(long done, long total, String name); }
 
     static final class Result {

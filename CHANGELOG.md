@@ -2,6 +2,16 @@
 
 كل نسخة بالعربي والإنجليزي، الأحدث أولاً. / Every version in Arabic and English, newest first.
 
+## 4.3 (versionCode 34)
+
+- زر «معلومات» في شريط الأوامر السفلي لأي ملف أو مجلد، وشاشة تفاصيل كاملة: الحجم، آخر تعديل، تاريخ الإنشاء، وقت التحميل، المصدر (التطبيق والرابط لو معروف)، المسار، وبصمة SHA-256.
+- An "Info" button in the bottom action bar for any file or folder, with a full details sheet: size, modified, created, download time, source (app and URL when known), path and SHA-256.
+
+## 4.2 (versionCode 33)
+
+- سحب لأسفل من أول قايمة الملفات يعمل تحديث للمجلد اللي انت جواه (Pull-to-refresh): دايرة تحميل فوق ماشية مع الصباع، سحب قبل الحد يرجع، وبعد الحد المجلد يتحدّث من غير ما يرجّعك للجذر.
+- Pull-to-refresh on the file list: a spinner follows the finger, releasing before the threshold snaps back, and releasing past it reloads the current folder without jumping to the root.
+
 ## 4.0 (versionCode 31)
 
 - التطبيق بيظهر في «فتح بواسطة» وفي «مشاركة» لأي ملف. الملف الجاي من تطبيق تاني بيتحفظ في التنزيلات، والمضغوط ليه «فك الضغط» مباشرة. نسخة بالختم الموحد منشورة جنب النسخة العادية.
