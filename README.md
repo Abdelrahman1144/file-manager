@@ -52,6 +52,7 @@
 
 | | الميزة | التفاصيل |
 |---|---|---|
+| [`v4.3`](https://github.com/Abdelrahman1144/file-manager/releases/tag/v4.3) | 2026-12-04 | زر «معلومات» في شريط الأوامر وشاشة تفاصيل كاملة لأي ملف أو مجلد: الحجم، آخر تعديل، تاريخ الإنشاء، وقت التحميل، المصدر، المسار، وبصمة SHA-256، وتفاصيل حسب النوع (صفحات PDF، أبعاد الصور، مدة الصوت والفيديو، بيانات APK). ومعاها السحب للتحديث. |
 | 📁 | شبكة مجلدات | مع مسار (breadcrumb) وشريط استخدام وترتيب وبحث |
 | 📲 | «فتح بواسطة» و«مشاركة» | يظهر من التطبيقات التانية (زي جوجل درايف)، والأرشيف بيقدم فك الضغط على طول |
 | 🗂️ | تبويبات زي كروم | كل تبويب بيحفظ مجلده ومكان التمرير والتحديد |
@@ -80,9 +81,9 @@
 
 ## 📥 التركيب من ملف APK / Install from the APK
 
-1. افتح [صفحة الإصدارات](https://github.com/Abdelrahman1144/file-manager/releases/latest) ونزّل `FileManager-4.0.apk`. / Open the [latest release](https://github.com/Abdelrahman1144/file-manager/releases/latest) and download `FileManager-4.0.apk`.
+1. افتح [صفحة الإصدارات](https://github.com/Abdelrahman1144/file-manager/releases/latest) ونزّل `FileManager-4.3.apk`. / Open the [latest release](https://github.com/Abdelrahman1144/file-manager/releases/latest) and download `FileManager-4.3.apk`.
 2. افتح الملف على الهاتف. لو طلب أندرويد السماح بالتثبيت من مصدر غير معروف، فعّله. / Open the file on the phone. If Android asks, allow installing from this source.
-3. الملف المنشور للإصدار 4.0 اسمه `FileManager-4.0.apk` (وفيه نسخة `FileManager-4.0-unified.apk`). / Release 4.0 ships as `FileManager-4.0.apk` (and `FileManager-4.0-unified.apk`).
+3. الملف المنشور للإصدار 4.3 اسمه `FileManager-4.3.apk` وهو متوقّع بالمفتاح الموحّد. / Release 4.3 ships as `FileManager-4.3.apk`, signed with the unified key.
 
 <a id="s5"></a>
 
@@ -102,7 +103,6 @@
 | [`v3.9`](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.9) | 2026-12-02 | كارت PKG يعد ويعرض ملفات .pkg فقط (ملفات ألعاب PlayStation 4). apk وxapk وapks وapkm وaab ما بقوا ضمنه، وفضلوا تحت «التطبيقات». |
 | [`v3.8`](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.8) | 2026-12-02 | صف ثاني من كروت التصنيفات تحت الصف الأول بنفس الشكل: المضغوطات (RAR/ZIP/7z)، PKG، Excel، Word، النصوص، كل كارت بعدد الملفات. |
 | [`v3.7`](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.7) | 2026-12-02 | فك RAR 5: فك الضغط صار يمر بمكتبة 7-Zip الأصلية (7-Zip-JBinding 16.02)، فيدعم RAR بكل نسخه (1 إلى 5) وكمان 7z وtar. ضغط ZIP: اختار ملفات ومجلدات ثم «ضغط» واكتب الاسم؛ نسب |
-| [`v3.6`](https://github.com/Abdelrahman1144/file-manager/releases/tag/v3.6) | 2026-12-02 | فك ضغط ZIP وRAR بدون إنترنت: اختار الملف ثم «فك الضغط» ثم «هنا» أو «لمجلد جديد». نسبة تقدم وزر إلغاء. ويفحص المساحة الفاضية قبل البدء. |
 
 
 <a id="s7"></a>
